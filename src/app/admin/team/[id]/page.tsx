@@ -1,6 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import Link from 'next/link';
 import { supabaseServer } from '@/lib/supabase/server';
 import { CATS, parsePerson, uploadPhoto } from '@/lib/people';
 
@@ -26,7 +25,7 @@ export default async function EditPerson(props: { params: Promise<{ id: string }
   const { data: p } = await sb.from('people').select('*').eq('id', id).maybeSingle();
   if (!p) notFound();
   const photo = p.photo_path ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/${p.photo_path}` : null;
-  return <><p><Link href="/admin/team">← Back to team</Link></p><h1>Edit {p.name}</h1>
+  return <><p><a href="/admin/team">← Back to team</a></p><h1>Edit {p.name}</h1>
     <form action={save} className="card" style={{ display: 'grid', gap: 10, maxWidth: 720 }}>
       <input type="hidden" name="id" value={p.id} />
       <div className="row"><input name="name" defaultValue={p.name} placeholder="Full name *" required />

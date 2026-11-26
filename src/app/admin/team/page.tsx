@@ -1,5 +1,4 @@
 import { revalidatePath } from 'next/cache';
-import Link from 'next/link';
 import { supabaseServer } from '@/lib/supabase/server';
 import { CATS, parsePerson, uploadPhoto } from '@/lib/people';
 
@@ -34,7 +33,7 @@ export default async function AdminTeam() {
     <div className="grid">{(people ?? []).map((p) => <div className="card" key={p.id} style={{ opacity: p.status === 'archived' ? 0.5 : 1 }}>
       <strong>{p.name}</strong><div style={{ color: 'var(--rose)' }}>{p.designation}</div><small>{p.category}{p.batch ? ' · ' + p.batch : ''}</small>
       <div className="row" style={{ marginTop: 10 }}>
-        <Link href={`/admin/team/${p.id}`} className="btn ghost" style={{ textAlign: 'center', textDecoration: 'none' }}>Edit</Link>
+        <a href={`/admin/team/${p.id}`} className="btn ghost" style={{ textAlign: 'center', textDecoration: 'none' }}>Edit</a>
         <form action={setStatus}><input type="hidden" name="id" value={p.id} />
           <input type="hidden" name="status" value={p.status === 'active' ? 'archived' : 'active'} />
           <button className="btn ghost" style={{ width: '100%' }}>{p.status === 'active' ? 'Archive' : 'Restore'}</button></form></div></div>)}</div></>;
