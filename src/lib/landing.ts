@@ -48,8 +48,8 @@ function alumniCard(p: Person, i: number, base: string) {
   const label = ALUMNI_LABEL[p.category] ?? 'Alumni';
   const role = [p.designation, p.company].filter(Boolean).join(', ');
   const ln = safeUrl(p.linkedin_url);
-  // A passed-out senior who is placed belongs to both filters, so one record is enough.
-  const tags = p.category === 'alumni' && p.company ? 'Alumni|Placed senior' : label;
+  // Every placed person is also an alumnus, but not every alumnus is placed.
+  const tags = p.category === 'placed_senior' || p.company ? 'Placed senior|Alumni' : 'Alumni';
   return `<article class="pc rv" data-c="${esc(tags)}">${avatar(p, i, base)}<h3>${esc(p.name)}</h3><div class="r">${esc(role) || '&nbsp;'}</div><div class="y">${esc([label, p.batch].filter(Boolean).join(' · '))}</div>` +
     (ln ? `<div class="y"><a class="ln" href="${esc(ln)}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>` : '') + `</article>`;
 }
