@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WIWA – We Interact With Audience | SRMCEM</title>
+<meta name="description" content="WIWA, the official anchoring and public-speaking club of SRMCEM, Lucknow. Where voices find confidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080511;--navy:#150a22;--card:#201131;--pur:#9b3fd1;--vio:#e0c3fc;--gold:#e9c98f;--rose:#f2a7b8;--red:#b4163a;--blood:#6e0b24;--crim:#d9264f;--ink:#f6eefc;--mut:#bba9cc;--lbg:#f8f3fa;--lcard:#fff;--link:#2a1038;--lmut:#6e5a7e;--line:rgba(255,255,255,.12);--serif:'Fraunces',Georgia,serif;--sans:'Figtree',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--sans);overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+h3{font-size:1.3rem;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+.light{background:var(--lbg);color:var(--link)}
+.light .sub,.light p{color:var(--lmut)}
+.sub{color:var(--mut);max-width:60ch;margin:14px 0 0}
+.head{margin-bottom:46px}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--gold);border:1px solid rgba(233,201,143,.4);padding:4px 12px;border-radius:99px;margin-bottom:16px}
+.light .tag{color:var(--pur);border-color:rgba(124,58,237,.35)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 1rem var(--sans);padding:14px 26px;border-radius:99px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;cursor:pointer;background:transparent;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(120deg,var(--pur),var(--crim) 62%,var(--red));border-color:transparent;box-shadow:0 10px 36px -10px rgba(225,29,72,.75)}
+.btn.gold{background:var(--gold);color:#1a1230;border-color:transparent}
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(8,5,17,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.5rem var(--serif)}
+.logo i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pur),var(--crim) 70%,var(--red));display:grid;place-items:center;font-style:normal;font-size:1.05rem}
+.links{display:flex;gap:4px;align-items:center}
+.links a{font-size:.9rem;font-weight:600;text-decoration:none;padding:8px 11px;border-radius:99px;color:var(--mut);transition:color .2s,background .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.links a.cta{background:var(--gold);color:#1a1230;margin-left:6px}
+.burger{display:none;background:none;border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px 12px;font:600 .95rem var(--sans);cursor:pointer}
+@media(max-width:1120px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--navy);padding:14px 22px 22px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:13px 12px;font-size:1rem}.links a.cta{text-align:center;margin:8px 0 0}}
+/* HERO */
+#home{min-height:100svh;display:flex;align-items:center;padding:120px 0 150px;overflow:hidden;background:radial-gradient(70% 50% at 50% 108%,rgba(192,23,47,.55),transparent 70%),radial-gradient(120% 80% at 50% 110%,#3d1042 0%,var(--bg) 60%)}
+#home::before,#home::after{content:"";position:absolute;top:-10%;width:46vw;height:120%;background:linear-gradient(180deg,rgba(233,201,143,.36),rgba(233,201,143,0) 78%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);filter:blur(10px);transform-origin:50% 0;animation:sway 9s ease-in-out infinite alternate}
+#home::before{left:-6vw;transform:rotate(-16deg)}
+#home::after{right:-6vw;transform:rotate(16deg);animation-delay:-4s;background:linear-gradient(180deg,rgba(225,29,72,.4),rgba(225,29,72,0) 78%)}
+@keyframes sway{to{opacity:.55;translate:2vw 0}}
+.glow{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),rgba(233,201,143,.14),transparent 60%);pointer-events:none}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.7rem,7.4vw,6rem);font-weight:800;text-wrap:balance}
+.hero h1 span{display:block;background:linear-gradient(100deg,#fff 10%,var(--vio) 45%,var(--crim) 80%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{font:italic 500 clamp(1.2rem,2.4vw,1.7rem)/1.35 var(--serif);color:var(--gold);margin:22px 0 14px;max-width:30ch}
+.hero p.d{color:var(--mut);max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.mic{justify-self:center;width:min(300px,70%);filter:drop-shadow(0 0 40px rgba(124,58,237,.6)) drop-shadow(0 0 60px rgba(225,29,72,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+.wave{position:absolute;left:0;right:0;bottom:92px;height:70px;display:flex;align-items:center;justify-content:center;gap:5px;z-index:2;opacity:.75}
+.wave b{width:4px;border-radius:4px;background:linear-gradient(var(--vio),var(--crim),var(--red));height:12px;animation:eq 1.2s ease-in-out infinite}
+@keyframes eq{50%{height:var(--h)}}
+.crowd{position:absolute;left:0;right:0;bottom:-2px;height:110px;z-index:3}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.mic{width:150px;order:-1;justify-self:start}}
+/* ABOUT */
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:start}
+.mv{display:grid;gap:18px}
+.mvc{padding:28px;border-radius:22px;background:var(--lcard);border:1px solid rgba(23,26,69,.1);box-shadow:0 20px 50px -30px rgba(100,20,80,.35)}
+.mvc.v{background:linear-gradient(140deg,#2a0f3e,#5b1a63 55%,#a3173a);color:#fff;border:0}
+.mvc.v p{color:#f3dcf6}
+.mvc h3{margin-bottom:8px}
+.quote{font:italic 600 clamp(1.4rem,2.6vw,2rem)/1.25 var(--serif);color:var(--link);border-left:4px solid var(--pur);padding-left:20px;margin:28px 0 0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+/* WHAT WE DO */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{position:relative;padding:28px 26px 30px;border-radius:20px;background:var(--lcard);border:1px solid rgba(23,26,69,.09);overflow:hidden;transition:transform .35s,box-shadow .35s}
+.svc::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--navy),#4a1556 55%,var(--blood));opacity:0;transition:opacity .35s}
+.svc>*{position:relative}
+.svc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(120,15,60,.6)}
+.svc:hover::before{opacity:1}
+.svc:hover h3{color:#fff}.svc:hover p{color:#f0d6f3}
+.ic{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,var(--pur),var(--crim) 75%,var(--red));display:grid;place-items:center;margin-bottom:18px}
+.ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc p{margin:8px 0 0;font-size:.97rem}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+/* JOURNEY */
+#journey{background:var(--navy)}
+.tl{position:relative;margin-left:12px;padding-left:34px;border-left:2px dashed rgba(224,195,252,.4);display:grid;gap:26px}
+.tn{position:relative;padding:22px 26px;border-radius:18px;background:var(--card);border:1px dashed var(--line)}
+.tn::before{content:"";position:absolute;left:-44px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(233,201,143,.2)}
+.tn small{color:var(--gold);font-weight:700}
+.tn p{margin:6px 0 0;color:var(--mut)}
+/* MEMORIES */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{font:600 .92rem var(--sans);padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;transition:.2s}
+.chip[aria-pressed=true]{background:var(--gold);color:#1a1230;border-color:transparent}
+.mas{columns:4 220px;column-gap:14px}
+.mi{break-inside:avoid;margin-bottom:14px;border-radius:18px;position:relative;overflow:hidden;cursor:pointer;border:0;width:100%;display:block;padding:0;color:#fff;text-align:left;transition:transform .3s}
+.mi:hover{transform:scale(1.02)}
+.mi span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.88rem}
+.mi em{display:block;font-style:normal;opacity:.7;font-size:.78rem}
+.mi.hide{display:none}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(680px,92vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(3,4,14,.85);backdrop-filter:blur(6px)}
+dialog .pic{height:min(52vh,380px)}
+dialog .cap{padding:20px 24px 24px}
+dialog button{position:absolute;top:12px;right:12px}
+/* EVENTS */
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:99px;background:rgba(23,26,69,.08);margin-bottom:28px}
+.tab{font:700 .95rem var(--sans);padding:10px 22px;border-radius:99px;border:0;background:none;color:var(--lmut);cursor:pointer}
+.tab[aria-selected=true]{background:var(--link);color:#fff}
+.ev{display:grid;grid-template-columns:230px 1fr;border-radius:22px;overflow:hidden;background:var(--lcard);border:1px dashed rgba(23,26,69,.25);max-width:860px}
+.ev .pic{min-height:190px}
+.ev div.b{padding:26px}
+.ev h3{color:var(--link)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;margin:10px 0;font-weight:600;color:var(--pur)}
+.note{font-size:.86rem;font-weight:600;background:rgba(124,58,237,.08);color:var(--pur);padding:10px 14px;border-radius:12px;margin-top:20px;max-width:860px}
+@media(max-width:640px){.ev{grid-template-columns:1fr}}
+/* HALL OF FAME */
+#hall{background:radial-gradient(60% 50% at 88% 0%,rgba(192,23,47,.38),transparent),radial-gradient(90% 70% at 50% 0%,#3d1342,var(--bg))}
+.yt{display:flex;justify-content:center;gap:10px;margin-bottom:40px;flex-wrap:wrap}
+.yt .chip{font:800 1.3rem var(--serif);padding:10px 30px}
+.hof{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:26px;justify-content:center}
+.aw{text-align:center;padding:34px 26px;border-radius:26px;background:linear-gradient(170deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(233,201,143,.35);position:relative}
+.aw .ph{width:130px;height:130px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:800 2.6rem var(--serif);color:var(--gold);background:radial-gradient(circle at 30% 25%,#5e1b55,#1d0a24);border:3px solid var(--gold);box-shadow:0 0 50px -8px rgba(233,201,143,.55)}
+.aw h3{font-size:1.5rem}
+.aw .t{color:var(--gold);font-weight:700;margin:6px 0 10px}
+.aw p{color:var(--mut);margin:0;font-size:.95rem}
+@media(max-width:700px){.hof{grid-template-columns:1fr}}
+/* TEAM */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pc{background:var(--lcard);border-radius:24px;padding:34px 24px 28px;text-align:center;border:1px solid rgba(23,26,69,.09);transition:transform .35s,box-shadow .35s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -32px rgba(120,15,60,.5)}
+.av{width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:800 2.1rem var(--serif);color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));border:4px solid #fff;box-shadow:0 0 0 2px var(--c1)}
+.pc h3{color:var(--link)}
+.pc .r{color:var(--pur);font-weight:700;margin:4px 0}
+.pc .y{font-size:.9rem;color:var(--lmut)}
+.sub2{font:800 1.4rem var(--serif);margin:58px 0 14px;color:var(--link)}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat{padding:20px;border-radius:18px;border:1px dashed rgba(23,26,69,.3);font-size:.95rem}
+.cat b{display:block;color:var(--link);margin-bottom:4px}
+@media(max-width:900px){.team,.cats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.team,.cats{grid-template-columns:1fr}}
+/* JOIN */
+#join{background:linear-gradient(150deg,#3d1042,#150a22 55%,#4d0818);overflow:hidden}
+#join::before{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(225,29,72,.42),transparent 65%)}
+.jg{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.08);margin-bottom:18px}
+.status i{width:10px;height:10px;border-radius:50%;background:#f87171}
+.open .status i{background:#4ade80;box-shadow:0 0 12px #4ade80}
+.openonly{display:none}.open .openonly{display:block}.open .closedonly{display:none}
+.fm{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fm .full{grid-column:1/-1}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:rgba(8,5,17,.6);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+.err{color:#fda4af;font-size:.82rem;min-height:1em;margin-top:4px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold)}
+.ok{display:none;padding:26px;border-radius:18px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5)}
+.adm{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;font:600 .8rem var(--sans);padding:10px 14px;border-radius:99px;border:1px solid var(--gold);background:var(--navy);color:var(--gold);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:860px){.jg{grid-template-columns:1fr}.fm{grid-template-columns:1fr}}
+/* CONTACT */
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px}
+.info{display:grid;gap:14px}
+.info div{padding:18px 20px;border-radius:16px;background:var(--lcard);border:1px solid rgba(23,26,69,.09)}
+.info b{display:block;color:var(--link)}
+.light input,.light select,.light textarea{background:#fff;border-color:rgba(23,26,69,.2);color:var(--link)}
+.light .fm{background:var(--lcard);border-color:rgba(23,26,69,.09)}
+.light .err{color:#be123c}
+.soc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.soc a{padding:18px;border-radius:16px;text-decoration:none;font-weight:700;background:var(--link);color:#fff;text-align:center;transition:transform .25s}
+.soc a:hover{transform:translateY(-3px)}
+.soc a small{display:block;font-weight:500;opacity:.7}
+.reach{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.rc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--lcard);border:1px solid rgba(23,26,69,.09)}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.pc .ln{color:var(--pur);font-weight:700;font-size:.9rem;text-decoration:none}.pc .ln:hover{text-decoration:underline}
+.rc .av{width:46px;height:46px;font-size:.95rem;margin:0;border-width:2px;flex:none}
+.rc b{display:block;font-size:.92rem;line-height:1.2;color:var(--link)}.rc small{color:var(--lmut)}
+@media(max-width:900px){.cg{grid-template-columns:1fr}.reach{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.reach,.soc{grid-template-columns:1fr}}
+footer{background:#03040e;border-top:2px solid var(--red);padding:46px 0 36px;color:var(--mut);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer a{margin-right:16px;text-decoration:none}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+
+/* enhancements */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--pur),var(--crim),var(--gold));box-shadow:0 0 12px var(--crim)}
+#top{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:55;width:46px;height:46px;border-radius:50%;border:1px solid rgba(233,201,143,.5);background:rgba(21,10,34,.85);color:var(--gold);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;backdrop-filter:blur(8px)}
+#top.show{opacity:1;pointer-events:auto;transform:none}#top:hover{background:var(--red);color:#fff}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#glow{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(217,38,79,.22),rgba(155,63,209,.12) 45%,transparent 70%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;left:50%;top:40%}
+nav a.act{color:var(--gold)}
+.tilt{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<a class="logo" href="#home" aria-label="WIWA home"><i>🎙</i>WIWA</a>
+<button class="burger" aria-expanded="false" aria-controls="lk">Menu</button>
+<div class="links" id="lk">
+<a href="#home">Home</a><a href="#about">About WIWA</a><a href="#what">What We Do</a><a href="#team">Our Team</a><a href="#alumni">Alumni</a><a href="#events">Events</a><a href="#memories">Core Memories</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact Us</a><a class="cta" href="#join">Join WIWA</a>
+</div></div></nav>
+
+<main>
+<section id="home"><div class="glow"></div>
+<div class="wrap hero">
+<div>
+<h1><span>WE INTERACT</span><span>WITH AUDIENCE</span></h1>
+<p class="tagline">Where Voices Find Confidence and Every Stage Becomes an Opportunity.</p>
+<p class="d">From hosting grand college events to developing confident speakers, WIWA empowers students to express, connect and command the stage.</p>
+<div class="ctas"><a class="btn pri" href="#journey">Explore Our Journey</a><a class="btn" href="#join">Become a Part of WIWA</a></div>
+</div>
+<svg class="mic" viewBox="0 0 200 330" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c98f"/><stop offset="1" stop-color="#d9264f"/></linearGradient><pattern id="m" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#2a0f2e"/></pattern></defs><rect x="55" y="10" width="90" height="150" rx="45" fill="url(#g)"/><rect x="55" y="10" width="90" height="150" rx="45" fill="url(#m)" opacity=".6"/><path d="M30 120v22a70 70 0 0 0 140 0v-22" fill="none" stroke="#e0c3fc" stroke-width="9" stroke-linecap="round"/><path d="M100 212v70M62 296h76" stroke="#e0c3fc" stroke-width="9" stroke-linecap="round"/></svg>
+</div>
+<div class="wave" id="wave" aria-hidden="true"></div>
+<svg class="crowd" id="crowd" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
+
+<section id="about" class="light"><div class="wrap two">
+<div class="rv">
+<span class="tag">About WIWA</span>
+<h2>We Interact With Audience</h2>
+<p class="sub" style="margin-top:20px">WIWA is the anchoring and audience-interaction club of Shri Ramswaroop Memorial College of Engineering and Management, Lucknow. It gives students a real stage to practise public speaking, hosting, voice, presence and the art of reading a crowd.</p>
+<p class="sub">The club contributes to college events, cultural programmes, celebrations and formal ceremonies, and helps students move past stage fear into confidence.</p>
+<p class="quote">WIWA is not just about speaking on a stage. It is about developing the confidence to own the stage.</p>
+</div>
+<div class="mv rv">
+<div class="mvc"><h3>Our mission</h3><p>To empower students with confidence, communication skills and the ability to connect with any audience.</p></div>
+<div class="mvc v"><h3>Our vision</h3><p>To create confident communicators, inspiring anchors and future leaders who can own every stage.</p></div>
+</div></div></section>
+
+<section id="what" class="light" style="padding-top:0"><div class="wrap">
+<div class="head rv"><span class="tag">What We Do</span><h2>Nine skills. One stage.</h2></div>
+<div class="grid3" id="svc"></div></div></section>
+
+<section id="journey"><div class="wrap">
+<div class="head rv"><span class="tag">Our Journey</span><h2>The WIWA legacy</h2><p class="sub">Every milestone, event and achievement will appear here once your team adds it from the admin dashboard. Nothing below is real history yet.</p></div>
+<div class="tl">
+<div class="tn rv"><small>Year to be added</small><h3>Milestone placeholder</h3><p>Admin adds the year, title and description, such as a founding moment or a major event hosted.</p></div>
+<div class="tn rv"><small>Year to be added</small><h3>Milestone placeholder</h3><p>Entries appear here in order, newest or oldest first as you choose.</p></div>
+<div class="tn rv"><small>Year to be added</small><h3>Milestone placeholder</h3><p>Add achievements and club developments with optional photos.</p></div>
+</div></div></section>
+
+<section id="team" class="light"><div class="wrap">
+<div class="head rv"><span class="tag">Our Team</span><h2>The people behind WIWA</h2><p class="sub">Meet the individuals who lead, manage and strengthen our community.</p></div>
+<div class="team" id="people"></div>
+<div class="ctas" style="justify-content:center;margin-top:34px"><a class="btn pri" href="/team">View full team</a></div>
+<div class="sub2">More of the team</div>
+<div class="cats">
+<div class="cat"><b>Heads and coordinators</b>Added from the dashboard once details are supplied.</div>
+<div class="cat"><b>Club members</b>Searchable grid of active members. Placeholder until the list is uploaded.</div>
+<div class="cat"><b>Veterans and former office bearers</b>Archived, never deleted, so the legacy stays.</div>
+</div></div></section>
+
+<section id="alumni" style="background:var(--navy)"><div class="wrap">
+<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them. Names, photos, companies and roles are labelled placeholders until the real details are added from the dashboard.</p></div>
+<div class="chips" id="achips"><button class="chip" aria-pressed="true" data-c="All">All</button><button class="chip" aria-pressed="false" data-c="Placed senior">Placed seniors</button><button class="chip" aria-pressed="false" data-c="Alumni">Alumni</button></div>
+<div class="team" id="alum"></div></div></section>
+
+<section id="events" class="light" style="padding-top:96px"><div class="wrap">
+<div class="head rv"><span class="tag">Events</span><h2>On stage, past and next</h2></div>
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="up">Upcoming</button><button class="tab" role="tab" aria-selected="false" data-t="past">Past</button></div>
+<div class="ev" id="evc"><div class="pic" style="background:linear-gradient(135deg,#1a1050,#7c3aed)"></div><div class="b"><h3 id="evt">No upcoming event yet</h3><div class="meta"><span>Date and time: to be added</span><span>Venue: to be added</span></div><p id="evd">When the admin publishes an event, its poster, venue and registration link appear here with its own detail page.</p></div></div>
+<p class="note">Events are stored with categories, so competitions such as a future Youth Parliament can be added later without rebuilding anything.</p>
+</div></section>
+
+<section id="memories"><div class="wrap">
+<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2><p class="sub">Photos and videos with captions and dates. These tiles are labelled placeholders until real media is uploaded.</p></div>
+<div class="chips" id="chips"></div>
+<div class="mas" id="mas"></div></div>
+<dialog id="lb" aria-label="Memory preview"><div class="pic" id="lbp"></div><div class="cap"><h3 id="lbt"></h3><p id="lbd" style="color:var(--mut);margin:6px 0 0"></p></div><button class="btn" id="lbx" aria-label="Close preview">Close</button></dialog>
+</section>
+
+<section id="hall"><div class="wrap">
+<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2><p class="sub" style="margin-inline:auto">Winners are shown by year. Names are announced here once supplied.</p></div>
+<div class="yt" id="yt"></div><div class="hof" id="hof"></div></div></section>
+
+<section id="join" class="" ><div class="wrap jg">
+<div class="rv">
+<div class="status"><i></i><span class="closedonly">Recruitment closed</span><span class="openonly">Recruitment open</span></div>
+<h2 class="closedonly">WANT TO BE THE NEXT VOICE ON STAGE?</h2>
+<h2 class="openonly">RECRUITMENT IS NOW OPEN!</h2>
+<p class="sub">Have a passion for speaking, hosting or connecting with people? Or are you someone who wants to overcome stage fear and discover your confidence? WIWA is the place to begin.</p>
+<p class="sub closedonly">Recruitment is currently closed, but your journey with WIWA can start here. Register your interest and we’ll notify you when our next recruitment drive opens.</p>
+<div class="openonly sub"><p>Deadline: set by admin<br>Eligibility: set by admin<br>Selection process: set by admin</p></div>
+</div>
+<div>
+<form class="fm" id="jf" novalidate>
+<div><label for="jn">Full name</label><input id="jn" name="n" autocomplete="name" required><div class="err"></div></div>
+<div><label for="je">Email address</label><input id="je" name="e" type="email" autocomplete="email" required><div class="err"></div></div>
+<div><label for="jp">Phone (optional)</label><input id="jp" type="tel" autocomplete="tel"></div>
+<div><label for="jd">Department</label><select id="jd" required><option value="">Select</option><option>CSE</option><option>IT</option><option>ECE</option><option>EE</option><option>ME</option><option>CE</option><option>MBA</option><option>Other</option></select><div class="err"></div></div>
+<div><label for="jy">Academic year</label><select id="jy" required><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><div class="err"></div></div>
+<div><label for="js">Skills or interests</label><input id="js"></div>
+<div class="full"><label for="jw">Why do you want to join WIWA?</label><textarea id="jw" rows="3" required></textarea><div class="err"></div></div>
+<div class="full"><label for="jx">Previous anchoring or public-speaking experience (optional)</label><textarea id="jx" rows="2"></textarea></div>
+<div class="full"><label class="ck"><input type="checkbox" id="jc" required><span>I agree to receive recruitment-related emails from WIWA.</span></label><div class="err"></div></div>
+<div class="full"><button class="btn gold" type="submit"><span class="closedonly">Notify Me</span><span class="openonly">Apply Now</span></button></div>
+</form>
+<div class="ok" id="jok" role="status"><h3>You’re on the list.</h3><p style="margin:8px 0 0">Check your inbox to verify your email. We’ll write to you when recruitment opens.</p></div>
+</div></div></section>
+
+<section id="contact" class="light"><div class="wrap">
+<div class="head rv"><span class="tag">Contact Us</span><h2>LET’S CONNECT!</h2><p class="sub">Have a question, want to collaborate, or interested in becoming part of WIWA? We’d love to hear from you.</p></div>
+<div class="cg">
+<div><div class="info">
+<div><b>WIWA – We Interact With Audience</b>Shri Ramswaroop Memorial College of Engineering and Management, Lucknow</div>
+<div><b>Official email</b>To be added from the dashboard</div>
+<div><b>Location</b><a href="#contact" id="map" style="color:var(--pur);font-weight:600">Google Maps link: to be added</a></div></div>
+<div class="soc"><a href="#contact">Instagram<small>link to be added</small></a><a href="#contact">LinkedIn<small>link to be added</small></a><a href="#contact">Other<small>if available</small></a></div></div>
+<div>
+<form class="fm" id="cf" novalidate>
+<div><label for="cn">Full name</label><input id="cn" autocomplete="name" required><div class="err"></div></div>
+<div><label for="ce">Email address</label><input id="ce" type="email" autocomplete="email" required><div class="err"></div></div>
+<div class="full"><label for="cs">Reason for contact</label><select id="cs" required><option value="">Select</option><option>General Enquiry</option><option>Collaboration Opportunities</option><option>Event Invitations</option><option>Anchoring Opportunities</option><option>Recruitment Enquiry</option><option>Other</option></select><div class="err"></div></div>
+<div class="full"><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea><div class="err"></div></div>
+<div class="full"><button class="btn pri" type="submit">Send Message</button><div class="err" id="cok" role="status" style="color:#15803d;font-weight:700;font-size:.95rem"></div></div>
+</form></div></div>
+<div class="sub2">REACH OUR TEAM</div><div class="reach" id="reach"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div><b style="color:#fff;font-family:var(--serif);font-size:1.2rem">WIWA</b><br>We Interact With Audience · SRMCEM, Lucknow</div>
+<div><a href="#about">About</a><a href="#team">Team</a><a href="#events">Events</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact</a></div></div></footer>
+<button class="adm" id="adm" aria-pressed="false">Preview: recruitment closed</button>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// nav
+const bg=$('.burger'),lk=$('#lk');
+bg.onclick=()=>{const o=lk.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
+$$('#lk a').forEach(a=>a.onclick=()=>{lk.classList.remove('open');bg.setAttribute('aria-expanded',false)});
+// hero
+const h=$('#home');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',e.clientX-r.left+'px');h.style.setProperty('--my',e.clientY-r.top+'px')});
+const w=$('#wave');for(let i=0;i<46;i++){const b=document.createElement('b');b.style.setProperty('--h',(14+Math.abs(Math.sin(i*.55))*52)+'px');b.style.animationDelay=(i*-.09)+'s';w.append(b)}
+let c='';for(let i=0;i<34;i++){const x=i*36+(i%2?10:-4),y=64+(i*37%26);c+=`<ellipse cx="${x}" cy="${y}" rx="17" ry="19" fill="#03040e"/><rect x="${x-26}" y="${y+14}" width="52" height="90" rx="22" fill="#03040e"/>`}
+$('#crowd').innerHTML=c;
+// services
+const ico={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',talk:'<path d="M4 5h16v11H9l-5 4z"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',wave:'<path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/>',hand:'<path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 15a5 5 0 0 1 6 5"/>',stage:'<path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'};
+[['mic','Anchoring and Event Hosting','Run the show from welcome to vote of thanks.'],['talk','Public Speaking','Structure ideas and deliver them with clarity.'],['star','Stage Confidence','Turn nerves into presence, one stage at a time.'],['wave','Voice Modulation and Vocal Training','Control pace, pitch, tone and pronunciation.'],['hand','Microphone Handling','Distance, grip and projection that carry to the last row.'],['users','Audience Engagement','Read the room and bring it with you.'],['stage','Stage Management','Cues, flow and backstage coordination.'],['bolt','Impromptu Speaking','Think on your feet with any topic, any time.'],['spark','Communication and Personality Development','Professional presentation and interpersonal skills.']].forEach(([k,t,d])=>$('#svc').insertAdjacentHTML('beforeend',`<article class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg></div><h3>${t}</h3><p>${d}</p></article>`));
+// people
+const P=[['Anant Joshi','Secretary','B.Tech – 4th Year'],['Aishwarya Soni','Finance Head',''],['Santripti Bajpai','Joint Secretary',''],['Vachaspati Pathak','Cell Management Head',''],['Priyanshu Choudhary','Social Media Head',''],['Dipendra Singh','Veteran Coordinator','']];
+const cols=[['#9b3fd1','#d9264f'],['#6e0b24','#d98a4a'],['#b4163a','#9b3fd1'],['#1f6f78','#6b2a8f'],['#7a2a8f','#c2415f'],['#a3173a','#d98a4a']];
+const ini=n=>n.split(' ').map(x=>x[0]).join('');
+const needP=!$('#people').children.length,needR=!$('#reach').children.length,needA=!$('#alum').children.length;
+P.forEach((p,i)=>{const s=`style="--c1:${cols[i][0]};--c2:${cols[i][1]}"`;
+if(needP)$('#people').insertAdjacentHTML('beforeend',`<article class="pc rv"><div class="av" ${s} role="img" aria-label="${p[0]} (photo placeholder)">${ini(p[0])}</div><h3>${p[0]}</h3><div class="r">${p[1]}</div><div class="y">${p[2]||'&nbsp;'}</div></article>`);
+if(needR)$('#reach').insertAdjacentHTML('beforeend',`<div class="rc"><div class="av" ${s}>${ini(p[0])}</div><div><b>${p[0]}</b><small>${p[1]}</small></div></div>`)});
+// alumni
+[['Placed senior','Name to be added','Company and role to be added','Batch to be added'],['Alumni','Name to be added','Current role to be added','Batch to be added'],['Placed senior','Name to be added','Company and role to be added','Batch to be added'],['Alumni','Name to be added','Current role to be added','Batch to be added'],['Placed senior','Name to be added','Company and role to be added','Batch to be added'],['Alumni','Name to be added','Current role to be added','Batch to be added']].forEach((a,i)=>needA&&$('#alum').insertAdjacentHTML('beforeend',`<article class="pc rv" data-c="${a[0]}"><div class="av" style="--c1:${cols[i][0]};--c2:${cols[i][1]}" role="img" aria-label="Photo placeholder">?</div><h3>${a[1]}</h3><div class="r">${a[2]}</div><div class="y">${a[0]} · ${a[3]}</div></article>`));
+$('#achips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',$('#achips')).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#alum .pc').forEach(m=>m.style.display=b.dataset.c==='All'||m.dataset.c===b.dataset.c?'':'none')};
+// memories
+const cats=['All','Anchoring','Celebrations','Workshops','Team','Behind the scenes'],g=['#9b3fd1,#d9264f','#2a1450,#9b3fd1','#6e0b24,#e9c98f','#1f6f78,#4a1556','#3d1042,#080511','#c2693a,#7a2a8f'],hs=[220,300,260,340,240,300,280,230];
+$('#chips').innerHTML=cats.map((x,i)=>`<button class="chip" aria-pressed="${!i}" data-c="${x}">${x}</button>`).join('');
+$('#mas').innerHTML=hs.map((x,i)=>{const k=cats[1+i%5];return `<button class="mi" data-c="${k}" data-i="${i}" style="height:${x}px;background:linear-gradient(${140+i*20}deg,${g[i%6]})"><span>Placeholder caption<em>${k} · date to be added</em></span></button>`}).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',$('#chips')).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.mi').forEach(m=>m.classList.toggle('hide',b.dataset.c!=='All'&&m.dataset.c!==b.dataset.c))};
+const lb=$('#lb');$('#mas').onclick=e=>{const m=e.target.closest('.mi');if(!m)return;$('#lbp').style.background=m.style.background;$('#lbt').textContent='Placeholder caption';$('#lbd').textContent=m.dataset.c+'. Real photos and videos replace this after upload.';lb.showModal()};
+$('#lbx').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
+// events tabs
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));const u=t.dataset.t==='up';$('#evt').textContent=u?'No upcoming event yet':'No past events added yet';$('#evd').textContent=u?'When the admin publishes an event, its poster, venue and registration link appear here with its own detail page.':'Past events will show photos, videos, WIWA’s contribution and the anchors involved.'});
+// hall of fame
+let yr=2026;const yt=$('#yt'),hof=$('#hof');
+[2026,2025,2024].forEach(y=>yt.insertAdjacentHTML('beforeend',`<button class="chip" data-y="${y}" aria-pressed="${y===2026}">${y}</button>`));
+function rh(){hof.innerHTML=['Male','Female'].map(g=>`<article class="aw"><div class="ph" role="img" aria-label="Photo placeholder">★</div><h3>To be announced</h3><div class="t">Best ${g} Anchor ${yr}</div><p>Winner name, photograph and achievement will be added by the admin.</p></article>`).join('')}
+yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;yr=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rh()};rh();
+// recruitment state demo
+const jn=$('#join'),ad=$('#adm');ad.onclick=()=>{const o=jn.classList.toggle('open');ad.setAttribute('aria-pressed',o);ad.textContent='Preview: recruitment '+(o?'open':'closed')};
+// forms
+function chk(f,ids){let ok=true;ids.forEach(id=>{const el=$('#'+id),er=el.closest('div').querySelector('.err');let m='';
+if(el.type==='checkbox'?!el.checked:!el.value.trim())m='This field is required.';
+else if(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))m='Enter a valid email address.';
+if(er)er.textContent=m;if(m){ok=false;el.setAttribute('aria-invalid',true)}else el.removeAttribute('aria-invalid')});return ok}
+$('#jf').onsubmit=e=>{e.preventDefault();if(chk(e.target,['jn','je','jd','jy','jw','jc'])){e.target.style.display='none';$('#jok').style.display='block'}};
+$('#cf').onsubmit=e=>{e.preventDefault();if(chk(e.target,['cn','ce','cs','cm'])){$('#cok').textContent='Message sent. We’ll reply by email.';e.target.reset()}};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(x=>io.observe(x));
+
+// enhancements
+(function(){
+const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);
+const tb=document.createElement('button');tb.id='top';tb.type='button';tb.setAttribute('aria-label','Back to top');tb.textContent='\u2191';tb.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tb);
+const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('nav a[href^="#"]')];
+function onS(){const h=document.documentElement,m=h.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+'%';tb.classList.toggle('show',scrollY>600);
+let cur='';secs.forEach(x=>{if(x.getBoundingClientRect().top<innerHeight*.4)cur=x.id});links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',onS,{passive:true});onS();
+const hero=document.getElementById('home');if(!hero)return;
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){
+const c=document.createElement('canvas');c.id='dust';hero.insertBefore(c,hero.firstChild);const x=c.getContext('2d');let w,hh,P=[];
+function rs(){w=c.width=hero.offsetWidth;hh=c.height=hero.offsetHeight;P=Array.from({length:Math.min(60,w/20|0)},()=>({x:Math.random()*w,y:Math.random()*hh,r:Math.random()*1.8+.4,v:Math.random()*.35+.1,a:Math.random()*.5+.2,g:Math.random()<.5}))}
+rs();addEventListener('resize',rs);
+(function f(){x.clearRect(0,0,w,hh);P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=hh+5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.g?'rgba(233,201,143,'+p.a+')':'rgba(242,167,184,'+p.a+')';x.fill()});requestAnimationFrame(f)})();
+const g=document.createElement('div');g.id='glow';hero.insertBefore(g,hero.firstChild);
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();g.style.opacity=1;g.style.left=(e.clientX-r.left)+'px';g.style.top=(e.clientY-r.top)+'px'});
+hero.addEventListener('pointerleave',()=>g.style.opacity=0);
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.pc,.svc,.tn').forEach(el=>{el.classList.add('tilt');
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(700px) rotateY('+px*6+'deg) rotateX('+-py*6+'deg) translateY(-4px)'});
+el.addEventListener('pointerleave',()=>el.style.transform='')})}
+})();
+</script>
+</body>
+</html>
