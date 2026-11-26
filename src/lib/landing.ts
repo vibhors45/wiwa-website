@@ -1,4 +1,3 @@
-
 // Fills the Team, Alumni and "Reach our team" sections of the landing page with people from Supabase.
 export type Person = {
   id: string; name: string; designation: string | null; category: string;
@@ -11,6 +10,16 @@ const PALETTE: [string, string][] = [
   ['#1f6f78', '#6b2a8f'], ['#7a2a8f', '#c2415f'], ['#a3173a', '#d98a4a'],
 ];
 const TEAM_CATS = ['leadership', 'head', 'coordinator'];
+// Hierarchy on the landing page: Secretary, Joint Secretary, Cell Management, Finance, Social Media.
+function rank(d: string | null) {
+  const t = (d ?? '').toLowerCase();
+  if (t.includes('joint')) return 1;
+  if (t.includes('secr')) return 0;
+  if (t.includes('cell') || t.includes('management')) return 2;
+  if (t.includes('finance')) return 3;
+  if (t.includes('social')) return 4;
+  return 50;
+}
 const ALUMNI_LABEL: Record<string, string> = { placed_senior: 'Placed senior', alumni: 'Alumni' };
 
 // Names come from the database, so every value is escaped before it goes into HTML.
@@ -54,10 +63,13 @@ function fill(html: string, marker: string, inner: string) {
 }
 
 export function renderLanding(html: string, people: Person[], storageBase: string) {
-  const team = people.filter((p) => TEAM_CATS.includes(p.category));
+  const team = people.filter((p) => TEAM_CATS.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
   const alumni = people.filter((p) => p.category in ALUMNI_LABEL);
   let out = html;
-  out = fill(out, '<div class="team" id="people"></div>', team.map((p, i) => teamCard(p, i, storageBase)).join(''));
+  // Top tier (Secretary, Joint Secretary) on its own row, then the heads below.
+  const cut = team.filter((p) => rank(p.designation) <= 1).length;
+  const cards = team.map((p, i) => teamCard(p, i, storageBase) + (i === cut - 1 && cut < team.length ? '<div class="brk"></div>' : ''));
+  out = fill(out, '<div class="team" id="people"></div>', cards.join(''));
   out = fill(out, '<div class="team" id="alum"></div>', alumni.map((p, i) => alumniCard(p, i, storageBase)).join(''));
   out = fill(out, '<div class="reach" id="reach"></div>', team.slice(0, 9).map((p, i) => reachCard(p, i, storageBase)).join(''));
   return out;

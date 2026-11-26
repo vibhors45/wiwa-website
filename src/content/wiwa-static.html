@@ -131,7 +131,7 @@ dialog button{position:absolute;top:12px;right:12px}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .pc{background:var(--lcard);border-radius:24px;padding:34px 24px 28px;text-align:center;border:1px solid rgba(23,26,69,.09);transition:transform .35s,box-shadow .35s}
 .pc:hover{transform:translateY(-6px);box-shadow:0 30px 60px -32px rgba(120,15,60,.5)}
-.av{width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:800 2.1rem var(--serif);color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));border:4px solid #fff;box-shadow:0 0 0 2px var(--c1)}
+.av{position:relative;overflow:hidden;width:116px;height:116px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:800 2.1rem var(--serif);color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));border:4px solid #fff;box-shadow:0 0 0 2px var(--c1)}
 .pc h3{color:var(--link)}
 .pc .r{color:var(--pur);font-weight:700;margin:4px 0}
 .pc .y{font-size:.9rem;color:var(--lmut)}
@@ -174,7 +174,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
 .soc a small{display:block;font-weight:500;opacity:.7}
 .reach{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
 .rc{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--lcard);border:1px solid rgba(23,26,69,.09)}
-.av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;display:block}
+#people{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}#people .pc{flex:0 1 calc((100% - 44px)/3);min-width:240px}#people .brk{flex-basis:100%;height:0}
+#team{background:radial-gradient(900px 420px at 12% 0%,rgba(155,63,209,.20),transparent 60%),radial-gradient(800px 460px at 100% 100%,rgba(217,38,79,.18),transparent 60%),linear-gradient(180deg,#f3e8f7 0%,#f1dce8 55%,#e8c9dc 100%)}
+#team .sub,#team p{color:#5a3f6b}#team .cat{background:rgba(255,255,255,.55);border-color:rgba(110,11,36,.15)}
+@media(max-width:900px){#people .pc{flex-basis:calc((100% - 22px)/2)}}@media(max-width:560px){#people .pc{flex-basis:100%}}
 .pc .ln{color:var(--pur);font-weight:700;font-size:.9rem;text-decoration:none}.pc .ln:hover{text-decoration:underline}
 .rc .av{width:46px;height:46px;font-size:.95rem;margin:0;border-width:2px;flex:none}
 .rc b{display:block;font-size:.92rem;line-height:1.2;color:var(--link)}.rc small{color:var(--lmut)}
