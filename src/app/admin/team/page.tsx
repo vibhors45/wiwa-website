@@ -8,7 +8,8 @@ const Person = z.object({ name: z.string().trim().min(2).max(100), designation: 
 async function add(fd: FormData) {
   'use server';
   const sb = (await supabaseServer());
-  const raw = Object.fromEntries([...fd.entries()].filter(([k, v]) => typeof v === 'string' && v !== ''));
+  const raw: Record<string, string> = {};
+  fd.forEach((v, k) => { if (typeof v === "string" && v !== "") raw[k] = v; });
   const parsed = Person.safeParse(raw);
   if (!parsed.success) return;
   const file = fd.get('photo');
