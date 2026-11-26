@@ -9,7 +9,7 @@ async function add(fd: FormData) {
   'use server';
   const sb = (await supabaseServer());
   const raw: Record<string, string> = {};
-  fd.forEach((v, k) => { if (typeof v === "string" && v !== "") raw[k] = v; });
+fd.forEach((v, k) => { if (typeof v === 'string' && v !== '') raw[k] = v; });
   const parsed = Person.safeParse(raw);
   if (!parsed.success) return;
   const file = fd.get('photo');
