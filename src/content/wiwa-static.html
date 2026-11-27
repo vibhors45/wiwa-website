@@ -301,7 +301,8 @@ nav a.act{color:var(--gold)}
 <div class="full"><label for="jw">Why do you want to join WIWA?</label><textarea id="jw" rows="3" required></textarea><div class="err"></div></div>
 <div class="full"><label for="jx">Previous anchoring or public-speaking experience (optional)</label><textarea id="jx" rows="2"></textarea></div>
 <div class="full"><label class="ck"><input type="checkbox" id="jc" required><span>I agree to receive recruitment-related emails from WIWA.</span></label><div class="err"></div></div>
-<div class="full"><button class="btn gold" type="submit"><span class="closedonly">Notify Me</span><span class="openonly">Apply Now</span></button></div>
+<input type="text" name="website" id="jh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+<div class="full"><div class="err" id="jerr" role="alert"></div><button class="btn gold" type="submit"><span class="closedonly">Notify Me</span><span class="openonly">Apply Now</span></button></div>
 </form>
 <div class="ok" id="jok" role="status"><h3>You’re on the list.</h3><p style="margin:8px 0 0">Check your inbox to verify your email. We’ll write to you when recruitment opens.</p></div>
 </div></div></section>
@@ -320,6 +321,7 @@ nav a.act{color:var(--gold)}
 <div><label for="ce">Email address</label><input id="ce" type="email" autocomplete="email" required><div class="err"></div></div>
 <div class="full"><label for="cs">Reason for contact</label><select id="cs" required><option value="">Select</option><option>General Enquiry</option><option>Collaboration Opportunities</option><option>Event Invitations</option><option>Anchoring Opportunities</option><option>Recruitment Enquiry</option><option>Other</option></select><div class="err"></div></div>
 <div class="full"><label for="cm">Message</label><textarea id="cm" rows="4" required></textarea><div class="err"></div></div>
+<input type="text" id="ch" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <div class="full"><button class="btn pri" type="submit">Send Message</button><div class="err" id="cok" role="status" style="color:#15803d;font-weight:700;font-size:.95rem"></div></div>
 </form></div></div>
 <div class="sub2">REACH OUR TEAM</div><div class="reach" id="reach"></div>
@@ -328,7 +330,6 @@ nav a.act{color:var(--gold)}
 
 <footer><div class="wrap"><div><b style="color:#fff;font-family:var(--serif);font-size:1.2rem">WIWA</b><br>We Interact With Audience · SRMCEM, Lucknow</div>
 <div><a href="#about">About</a><a href="#team">Team</a><a href="#events">Events</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact</a></div></div></footer>
-<button class="adm" id="adm" aria-pressed="false">Preview: recruitment closed</button>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -370,14 +371,19 @@ let yr=2026;const yt=$('#yt'),hof=$('#hof');
 function rh(){hof.innerHTML=['Male','Female'].map(g=>`<article class="aw"><div class="ph" role="img" aria-label="Photo placeholder">★</div><h3>To be announced</h3><div class="t">Best ${g} Anchor ${yr}</div><p>Winner name, photograph and achievement will be added by the admin.</p></article>`).join('')}
 yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;yr=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rh()};rh();
 // recruitment state demo
-const jn=$('#join'),ad=$('#adm');ad.onclick=()=>{const o=jn.classList.toggle('open');ad.setAttribute('aria-pressed',o);ad.textContent='Preview: recruitment '+(o?'open':'closed')};
+const jn=$('#join');
 // forms
 function chk(f,ids){let ok=true;ids.forEach(id=>{const el=$('#'+id),er=el.closest('div').querySelector('.err');let m='';
 if(el.type==='checkbox'?!el.checked:!el.value.trim())m='This field is required.';
 else if(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value))m='Enter a valid email address.';
 if(er)er.textContent=m;if(m){ok=false;el.setAttribute('aria-invalid',true)}else el.removeAttribute('aria-invalid')});return ok}
-$('#jf').onsubmit=e=>{e.preventDefault();if(chk(e.target,['jn','je','jd','jy','jw','jc'])){e.target.style.display='none';$('#jok').style.display='block'}};
-$('#cf').onsubmit=e=>{e.preventDefault();if(chk(e.target,['cn','ce','cs','cm'])){$('#cok').textContent='Message sent. We’ll reply by email.';e.target.reset()}};
+const post=async(u,b)=>{try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));return r.ok?{ok:true,message:j.message}:{ok:false,error:j.error||'Something went wrong. Please try again.'}}catch(_){return{ok:false,error:'No connection. Please try again.'}}};
+$('#jf').onsubmit=async e=>{e.preventDefault();const f=e.target;if(!chk(f,['jn','je','jd','jy','jw','jc']))return;const bt=f.querySelector('button[type=submit]');bt.disabled=true;$('#jerr').textContent='';
+const r=await post('/api/join',{n:$('#jn').value,e:$('#je').value,p:$('#jp').value,d:$('#jd').value,y:$('#jy').value,s:$('#js').value,w:$('#jw').value,x:$('#jx').value,c:$('#jc').checked,website:$('#jh').value});bt.disabled=false;
+if(r.ok){f.style.display='none';$('#jok').querySelector('p').textContent=r.message||'';$('#jok').style.display='block'}else $('#jerr').textContent=r.error};
+$('#cf').onsubmit=async e=>{e.preventDefault();const f=e.target;if(!chk(f,['cn','ce','cs','cm']))return;const o=$('#cok'),bt=f.querySelector('button[type=submit]');bt.disabled=true;o.textContent='';o.style.color='#15803d';
+const r=await post('/api/contact',{n:$('#cn').value,e:$('#ce').value,s:$('#cs').value,m:$('#cm').value,website:$('#ch').value});bt.disabled=false;
+if(r.ok){o.textContent='Message sent. We’ll reply by email.';f.reset()}else{o.style.color='#be123c';o.textContent=r.error}};
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(x=>io.observe(x));
 
@@ -402,6 +408,14 @@ const lab={male_anchor:'Male',female_anchor:'Female'};
 yt.innerHTML=ys.map(y=>`<button class="chip" data-y="${y}" aria-pressed="${y===y0}">${y}</button>`).join('');
 const rn=()=>{hof.innerHTML=A.filter(a=>a.year===y0).sort((a,b)=>a.category<b.category?1:-1).map(a=>{const w=a.name&&a.name!=='To be announced';return `<article class="aw"><div class="ph" style="overflow:hidden;position:relative">${a.photo?`<img src="${e2(a.photo)}" alt="${e2(a.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:'★'}</div><h3>${e2(a.name||'To be announced')}</h3><div class="t">Best ${lab[a.category]||''} Anchor ${a.year}</div><p>${w?e2(a.description||''):'Winner name, photograph and achievement will be added soon.'}</p>${w&&a.quote?`<p style="margin-top:10px;font-style:italic">“${e2(a.quote)}”</p>`:''}</article>`}).join('')};
 yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;y0=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rn()};rn()}}
+// recruitment state and contact details from the database
+{const W=window.WIWA||{},D=W.drive,S=W.settings||{},q=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(D){jn.classList.add('open');const dl=D.deadline?new Date(D.deadline).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'long',timeStyle:'short'}):null;
+$('.openonly.sub').innerHTML='<p>'+[dl&&'Deadline: '+q(dl),D.eligibility&&'Eligibility: '+q(D.eligibility),D.selection_process&&'Selection process: '+q(D.selection_process)].filter(Boolean).join('<br>')+'</p>';
+$('#jok').querySelector('h3').textContent='Application received.'}
+const inf=$$('.info > div');if(S.contact_email&&inf[1])inf[1].innerHTML='<b>Official email</b><a href="mailto:'+q(S.contact_email)+'" style="color:var(--pur);font-weight:600">'+q(S.contact_email)+'</a>';
+if(S.maps_url){const m=$('#map');m.href=S.maps_url;m.target='_blank';m.rel='noopener noreferrer';m.textContent='Open in Google Maps'}
+const so=$$('.soc a');[[0,S.instagram_url],[1,S.linkedin_url]].forEach(([i,u])=>{if(u&&so[i]){so[i].href=u;so[i].target='_blank';so[i].rel='noopener noreferrer';const sm=so[i].querySelector('small');if(sm)sm.textContent='Follow us'}})}
 // enhancements
 (function(){
 const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);

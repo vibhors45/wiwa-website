@@ -15,7 +15,7 @@ const Schema = z.object({
 const FIELDS = ['title', 'status', 'category_id', 'starts_at', 'venue', 'description', 'wiwa_contribution', 'registration_url'] as const;
 
 // The date box gives "2026-12-01T18:00". The club is in India, so it is stored as IST.
-const toIso = (v: string) => { if (!v) return null; const d = new Date(v + ':00+05:30'); return isNaN(d.getTime()) ? null : d.toISOString(); };
+export const toIso = (v: string) => { if (!v) return null; const d = new Date(v + ':00+05:30'); return isNaN(d.getTime()) ? null : d.toISOString(); };
 export const toInput = (iso: string | null) => iso ? new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' }).replace(' ', 'T').slice(0, 16) : '';
 
 export function parseEvent(fd: FormData) {
