@@ -197,9 +197,10 @@ footer a{margin-right:16px;text-decoration:none}
 #glow{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(217,38,79,.22),rgba(155,63,209,.12) 45%,transparent 70%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;left:50%;top:40%}
 nav a.act{color:var(--gold)}
 .tilt{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
-</style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--gold);color:#1a0a25;padding:10px 16px;border-radius:99px;font-weight:700}.skip:focus{left:12px}\n:focus-visible{outline:2px solid var(--gold);outline-offset:3px}\n</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
 <a class="logo" href="#home" aria-label="WIWA home"><i>🎙</i>WIWA</a>
 <button class="burger" aria-expanded="false" aria-controls="lk">Menu</button>
@@ -207,7 +208,7 @@ nav a.act{color:var(--gold)}
 <a href="#home">Home</a><a href="#about">About WIWA</a><a href="#what">What We Do</a><a href="#team">Our Team</a><a href="#alumni">Alumni</a><a href="#events">Events</a><a href="#memories">Core Memories</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact Us</a><a class="cta" href="#join">Join WIWA</a>
 </div></div></nav>
 
-<main>
+<main id="main">
 <section id="home"><div class="glow"></div>
 <div class="wrap hero">
 <div>

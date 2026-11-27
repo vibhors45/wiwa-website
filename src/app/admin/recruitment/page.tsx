@@ -29,6 +29,13 @@ async function updateDrive(fd: FormData) {
   await sb.from('recruitment_drives').update(d).eq('id', String(fd.get('id'))); done();
 }
 
+async function removeApp(fd: FormData) {
+  'use server';
+  const sb = await requireSuper();
+  await sb.from('applications').delete().eq('id', String(fd.get('id')));
+  revalidatePath('/admin/recruitment');
+}
+
 // Sends the announcement to verified, consenting, not-unsubscribed people who have not had it yet.
 async function sendBatch(fd: FormData) {
   'use server';
@@ -111,9 +118,10 @@ export default async function Recruitment() {
 
     <h2 style={{ marginTop: 28 }}>Applications and interest</h2>
     <div style={{ overflowX: 'auto' }}><table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '.9rem' }}>
-      <thead><tr style={{ textAlign: 'left', color: 'var(--gold)' }}><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Dept · Year</th><th>Type</th><th>Why join</th></tr></thead>
+      <thead><tr style={{ textAlign: 'left', color: 'var(--gold)' }}><th>Date</th><th>Name</th><th>Email</th><th>Phone</th><th>Dept · Year</th><th>Type</th><th>Why join</th><th></th></tr></thead>
       <tbody>{(apps ?? []).map((a) => <tr key={a.id} style={{ borderTop: '1px solid var(--line)', verticalAlign: 'top' }}>
         <td>{new Date(a.created_at).toLocaleDateString('en-IN')}</td><td>{a.name}</td><td><a href={`mailto:${a.email}`}>{a.email}</a></td><td>{a.phone}</td>
-        <td>{a.department} · {a.academic_year}</td><td>{a.drive_id ? 'Application' : 'Interest'}</td><td style={{ maxWidth: 320 }}>{a.message}</td></tr>)}</tbody></table></div>
+        <td>{a.department} · {a.academic_year}</td><td>{a.drive_id ? 'Application' : 'Interest'}</td><td style={{ maxWidth: 320 }}>{a.message}</td>
+        <td><form action={removeApp}><input type="hidden" name="id" value={a.id} /><button className="btn ghost">Delete</button></form></td></tr>)}</tbody></table></div>
     {!apps?.length && <p>No applications yet.</p>}</>;
 }

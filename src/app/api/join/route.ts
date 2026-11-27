@@ -19,6 +19,8 @@ const Join = z.object({
   c: z.literal(true),
 });
 
+const MSG: Record<string, string> = { n: 'Please enter your full name.', e: 'Please enter a valid email address.', p: 'Phone can only have digits, spaces and + - ( ).', d: 'Please choose your department.', y: 'Please choose your academic year.', w: 'Please write at least 5 characters about why you want to join.', c: 'Please tick the consent box.' };
+
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return NextResponse.json({ error: 'Bad request.' }, { status: 403 });
   if (limited(req, 'join')) return NextResponse.json({ error: 'Too many attempts. Please try again in a few minutes.' }, { status: 429 });
@@ -26,7 +28,7 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch { return NextResponse.json({ error: 'Bad request.' }, { status: 400 }); }
   if (body.website) return NextResponse.json({ ok: true, message: 'Thank you!' }); // honeypot: bots fill this hidden field
   const parsed = Join.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ error: 'Please check the form and try again.' }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: MSG[String(parsed.error.issues[0]?.path[0])] ?? 'Please check the form and try again.' }, { status: 400 });
   const f = parsed.data;
 
   try {

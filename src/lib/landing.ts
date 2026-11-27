@@ -87,6 +87,31 @@ function dataScript(events: EventRow[], memories: MemoryRow[], awards: AwardRow[
   return `<script>window.WIWA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`;
 }
 
+// Search and share tags. Only facts already on the page go in; contact links come from the admin settings.
+function seoHead(settings: Record<string, string>) {
+  const base = (process.env.SITE_URL ?? '').replace(/\/$/, '');
+  const title = 'WIWA – We Interact With Audience | SRMCEM';
+  const desc = 'WIWA, the official anchoring and public-speaking club of SRMCEM, Lucknow. Where voices find confidence.';
+  const same = [settings.instagram_url, settings.linkedin_url].map((u) => safeUrl(u ?? null)).filter(Boolean);
+  const org: Record<string, unknown> = {
+    '@context': 'https://schema.org', '@type': 'Organization', name: 'WIWA – We Interact With Audience', description: desc,
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Shri Ramswaroop Memorial College of Engineering and Management' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Lucknow', addressCountry: 'IN' },
+  };
+  if (base) org.url = base;
+  if (same.length) org.sameAs = same;
+  if (settings.contact_email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(settings.contact_email)) org.email = settings.contact_email;
+  return [
+    '<meta name="theme-color" content="#080511">',
+    '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%99%3C/text%3E%3C/svg%3E">',
+    base ? `<link rel="canonical" href="${esc(base)}/">` : '',
+    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="WIWA">',
+    `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
+    base ? `<meta property="og:url" content="${esc(base)}/">` : '', '<meta name="twitter:card" content="summary">',
+    `<script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`,
+  ].join('\n');
+}
+
 export function renderLanding(html: string, people: Person[], storageBase: string, events: EventRow[] = [], memories: MemoryRow[] = [], awards: AwardRow[] = [], timeline: TimelineRow[] = [], drive: DriveRow | null = null, settings: Record<string, string> = {}) {
   const team = people.filter((p) => TEAM_CATS.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
   const alumni = people.filter((p) => p.category in ALUMNI_LABEL);
@@ -97,6 +122,7 @@ export function renderLanding(html: string, people: Person[], storageBase: strin
   out = fill(out, '<div class="team" id="people"></div>', cards.join(''));
   out = fill(out, '<div class="team" id="alum"></div>', alumni.map((p, i) => alumniCard(p, i, storageBase)).join(''));
   out = fill(out, '<div class="reach" id="reach"></div>', team.slice(0, 9).map((p, i) => reachCard(p, i, storageBase)).join(''));
+  out = out.replace('</head>', () => seoHead(settings) + '\n</head>');
   out = out.replace('<script>', () => dataScript(events, memories, awards, timeline, drive, settings, storageBase) + '<script>'); // must run before the page script
   return out;
 }

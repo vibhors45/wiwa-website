@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { supabaseServer } from '@/lib/supabase/server';
+export const metadata = { title: 'WIWA admin', robots: { index: false, follow: false } };
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();

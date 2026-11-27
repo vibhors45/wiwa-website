@@ -5,7 +5,7 @@ const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '
 const nl = (v: unknown) => esc(v).replace(/\n/g, '<br>');
 
 // Sends one email through Brevo. Throws on failure and returns the provider message id.
-export async function sendMail(m: { to: string; name?: string | null; subject: string; html: string; unsubscribeUrl?: string }) {
+export async function sendMail(m: { to: string; name?: string | null; subject: string; html: string; unsubscribeUrl?: string; replyTo?: string }) {
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': process.env.BREVO_API_KEY!, 'content-type': 'application/json', accept: 'application/json' },
@@ -14,6 +14,7 @@ export async function sendMail(m: { to: string; name?: string | null; subject: s
       to: [{ email: m.to, ...(m.name ? { name: m.name } : {}) }],
       subject: m.subject,
       htmlContent: m.html,
+      ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}),
       ...(m.unsubscribeUrl ? { headers: { 'List-Unsubscribe': `<${m.unsubscribeUrl}>` } } : {}),
     }),
   });
@@ -39,4 +40,8 @@ export function announcementHtml(d: DriveMail, unsubUrl: string) {
   const dl = d.deadline ? new Date(d.deadline).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'long', timeStyle: 'short' }) : null;
   return wrap(`<h2 style="margin:0 0 10px">${esc(d.title)}</h2>${d.announcement ? `<p>${nl(d.announcement)}</p>` : ''}${row('Deadline', dl)}${row('Eligibility', d.eligibility)}${row('Selection process', d.selection_process)}${btn(siteUrl() + '/#join', 'Apply now')}`,
     `You are receiving this because you asked WIWA to notify you about recruitment.<br><a href="${esc(unsubUrl)}" style="color:#6e5a7e">Unsubscribe</a>`);
+}
+
+export function contactAlertHtml(name: string, email: string, subject: string, message: string) {
+  return wrap(`<h2 style="margin:0 0 10px">New message on the WIWA website</h2><p><b>${esc(name)}</b> (${esc(email)})<br><b>Reason:</b> ${esc(subject)}</p><p style="background:#f4eef8;border-radius:10px;padding:14px">${nl(message)}</p><p style="font-size:13px;color:#6e5a7e">Reply to this email to answer ${esc(name)} directly.</p>${btn(siteUrl() + '/admin/enquiries', 'Open in admin')}`, 'WIWA admin notification');
 }

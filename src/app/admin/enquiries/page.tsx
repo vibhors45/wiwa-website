@@ -10,6 +10,13 @@ async function update(fd: FormData) {
   revalidatePath('/admin/enquiries');
 }
 
+async function remove(fd: FormData) {
+  'use server';
+  const sb = await requireSuper();
+  await sb.from('contact_messages').delete().eq('id', String(fd.get('id')));
+  revalidatePath('/admin/enquiries');
+}
+
 export default async function Enquiries() {
   const { sb, role } = await currentRole();
   if (role !== 'super_admin') return <><h1>Enquiries</h1><p>Only super admins can read contact messages.</p></>;
@@ -22,6 +29,10 @@ export default async function Enquiries() {
       <form action={update} className="row"><input type="hidden" name="id" value={m.id} />
         <select name="status" defaultValue={m.status}>{STATUS.map((s) => <option key={s}>{s}</option>)}</select>
         <input name="notes" defaultValue={m.admin_notes ?? ''} placeholder="Private note" style={{ flex: 3 }} />
-        <button className="btn ghost" style={{ flex: '0 0 auto' }}>Save</button></form></div>)}</div>
+        <button className="btn ghost" style={{ flex: '0 0 auto' }}>Save</button></form>
+      <div className="row" style={{ marginTop: 8 }}>
+        <a className="btn ghost" style={{ textAlign: 'center', textDecoration: 'none', flex: '0 0 auto' }} target="_blank" rel="noopener noreferrer"
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m.email)}&su=${encodeURIComponent('Re: ' + (m.subject ?? 'Your message to WIWA'))}`}>Reply in Gmail</a>
+        <form action={remove} style={{ flex: '0 0 auto' }}><input type="hidden" name="id" value={m.id} /><button className="btn ghost">Delete</button></form></div></div>)}</div>
     {!data?.length && <p>No messages yet.</p>}</>;
 }
