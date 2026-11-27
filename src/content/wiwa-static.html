@@ -393,6 +393,15 @@ if(M.length){const cs=['All',...new Set(M.map(m=>m.category).filter(Boolean))],h
 $('#chips').innerHTML=cs.map((x,i)=>`<button class="chip" aria-pressed="${!i}" data-c="${esc(x)}">${esc(x)}</button>`).join('');
 $('#mas').innerHTML=M.map((m,i)=>`<button class="mi" data-c="${esc(m.category||'')}" data-i="${i}" style="height:${hs[i%8]}px;background:url('${esc(m.url)}') center/cover"><span>${esc(m.caption||'')}<em>${esc([m.category,m.taken_on].filter(Boolean).join(' · '))}</em></span></button>`).join('');
 $('#mas').onclick=e=>{const b=e.target.closest('.mi');if(!b)return;const m=M[+b.dataset.i];$('#lbp').style.background=`url('${m.url}') center/contain no-repeat`;$('#lbp').style.minHeight='60vh';$('#lbt').textContent=m.caption||'';$('#lbd').textContent=[m.category,m.taken_on].filter(Boolean).join(' · ');lb.showModal()}}}
+// Hall of Fame winners and Journey milestones from the database
+if(window.WIWA){const W=window.WIWA,A=W.awards||[],T=W.timeline||[];
+const e2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(T.length)$('.tl').innerHTML=T.map(t=>`<div class="tn" style="border-style:solid"><small>${e2(t.year||'')}</small><h3>${e2(t.title)}</h3>${t.description?`<p>${e2(t.description)}</p>`:''}</div>`).join('');
+if(A.length){const ys=[...new Set(A.map(a=>a.year))].sort((a,b)=>b-a);let y0=ys[0];
+const lab={male_anchor:'Male',female_anchor:'Female'};
+yt.innerHTML=ys.map(y=>`<button class="chip" data-y="${y}" aria-pressed="${y===y0}">${y}</button>`).join('');
+const rn=()=>{hof.innerHTML=A.filter(a=>a.year===y0).sort((a,b)=>a.category<b.category?1:-1).map(a=>{const w=a.name&&a.name!=='To be announced';return `<article class="aw"><div class="ph" style="overflow:hidden;position:relative">${a.photo?`<img src="${e2(a.photo)}" alt="${e2(a.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:'★'}</div><h3>${e2(a.name||'To be announced')}</h3><div class="t">Best ${lab[a.category]||''} Anchor ${a.year}</div><p>${w?e2(a.description||''):'Winner name, photograph and achievement will be added soon.'}</p>${w&&a.quote?`<p style="margin-top:10px;font-style:italic">“${e2(a.quote)}”</p>`:''}</article>`}).join('')};
+yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;y0=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rn()};rn()}}
 // enhancements
 (function(){
 const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);

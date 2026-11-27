@@ -69,18 +69,22 @@ export type EventRow = {
   title: string; status: string; starts_at: string | null; venue: string | null; description: string | null;
   wiwa_contribution: string | null; registration_url: string | null; poster_path: string | null; category: string | null;
 };
+export type AwardRow = { year: number; category: string; winner_name: string | null; description: string | null; quote: string | null; photo_path: string | null };
+export type TimelineRow = { year: number | null; title: string; description: string | null };
 export type MemoryRow = { path: string; caption: string | null; category: string | null; taken_on: string | null };
 
 // Events and gallery go to the page as JSON; the page script draws them. "<" is escaped so the JSON cannot close the script tag.
-function dataScript(events: EventRow[], memories: MemoryRow[], base: string) {
+function dataScript(events: EventRow[], memories: MemoryRow[], awards: AwardRow[], timeline: TimelineRow[], base: string) {
   const data = {
     events: events.map((e) => ({ ...e, registration_url: safeUrl(e.registration_url), poster: e.poster_path ? base + encodeURI(e.poster_path) : null, poster_path: undefined })),
+    awards: awards.map((a) => ({ year: a.year, category: a.category, name: a.winner_name, description: a.description, quote: a.quote, photo: a.photo_path ? base + encodeURI(a.photo_path) : null })),
+    timeline,
     memories: memories.map((m) => ({ caption: m.caption, category: m.category, taken_on: m.taken_on, url: base + encodeURI(m.path) })),
   };
   return `<script>window.WIWA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`;
 }
 
-export function renderLanding(html: string, people: Person[], storageBase: string, events: EventRow[] = [], memories: MemoryRow[] = []) {
+export function renderLanding(html: string, people: Person[], storageBase: string, events: EventRow[] = [], memories: MemoryRow[] = [], awards: AwardRow[] = [], timeline: TimelineRow[] = []) {
   const team = people.filter((p) => TEAM_CATS.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
   const alumni = people.filter((p) => p.category in ALUMNI_LABEL);
   let out = html;
@@ -90,6 +94,6 @@ export function renderLanding(html: string, people: Person[], storageBase: strin
   out = fill(out, '<div class="team" id="people"></div>', cards.join(''));
   out = fill(out, '<div class="team" id="alum"></div>', alumni.map((p, i) => alumniCard(p, i, storageBase)).join(''));
   out = fill(out, '<div class="reach" id="reach"></div>', team.slice(0, 9).map((p, i) => reachCard(p, i, storageBase)).join(''));
-  if (events.length || memories.length) out = out.replace('<script>', () => dataScript(events, memories, storageBase) + '<script>'); // must run before the page script
+  if (events.length || memories.length || awards.length || timeline.length) out = out.replace('<script>', () => dataScript(events, memories, awards, timeline, storageBase) + '<script>'); // must run before the page script
   return out;
 }
