@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import { supabaseServer } from '@/lib/supabase/server';
 import { rank } from '@/lib/landing';
