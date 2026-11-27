@@ -145,6 +145,9 @@ dialog button{position:absolute;top:12px;right:12px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .cat{padding:20px;border-radius:18px;border:1px dashed rgba(23,26,69,.3);font-size:.95rem}
 .cat b{display:block;color:var(--link);margin-bottom:4px}
+a.cat{display:block;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+a.cat:hover,a.cat:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(110,11,36,.15);border-style:solid}
+a.cat .go{display:block;margin-top:10px;font-weight:700;color:var(--link)}
 @media(max-width:900px){.team,.cats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.team,.cats{grid-template-columns:1fr}}
 /* JOIN */
 #join{background:linear-gradient(150deg,#3d1042,#150a22 55%,#4d0818);overflow:hidden}
@@ -261,13 +264,13 @@ nav a.act{color:var(--gold)}
 <div class="ctas" style="justify-content:center;margin-top:34px"><a class="btn pri" href="/team">View full team</a></div>
 <div class="sub2">More of the team</div>
 <div class="cats">
-<div class="cat"><b>Heads and coordinators</b>Added from the dashboard once details are supplied.</div>
-<div class="cat"><b>Club members</b>Searchable grid of active members. Placeholder until the list is uploaded.</div>
-<div class="cat"><b>Veterans and former office bearers</b>Archived, never deleted, so the legacy stays.</div>
+<a class="cat" href="/team/coordinators"><b>Coordinators</b>Meet the coordinators who keep WIWA running. <span class="go">View all →</span></a>
+<a class="cat" href="/team/members"><b>Club members</b>Search every active member of the club. <span class="go">Open list →</span></a>
+<a class="cat" href="/team/former"><b>Former leaders</b>The past heads and office bearers who built the legacy. <span class="go">View all →</span></a>
 </div></div></section>
 
 <section id="alumni" style="background:var(--navy)"><div class="wrap">
-<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them. Names, photos, companies and roles are labelled placeholders until the real details are added from the dashboard.</p></div>
+<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them.</p></div>
 <div class="chips" id="achips"><button class="chip" aria-pressed="true" data-c="All">All</button><button class="chip" aria-pressed="false" data-c="Placed senior">Placed seniors</button><button class="chip" aria-pressed="false" data-c="Alumni">Alumni</button></div>
 <div class="team" id="alum"></div></div></section>
 
@@ -275,18 +278,17 @@ nav a.act{color:var(--gold)}
 <div class="head rv"><span class="tag">Events</span><h2>On stage, past and next</h2></div>
 <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="up">Upcoming</button><button class="tab" role="tab" aria-selected="false" data-t="past">Past</button></div>
 <div class="ev" id="evc"><div class="pic" style="background:linear-gradient(135deg,#1a1050,#7c3aed)"></div><div class="b"><h3 id="evt">No upcoming event yet</h3><div class="meta"><span>Date and time: to be added</span><span>Venue: to be added</span></div><p id="evd">When the admin publishes an event, its poster, venue and registration link appear here with its own detail page.</p></div></div>
-<p class="note">Events are stored with categories, so competitions such as a future Youth Parliament can be added later without rebuilding anything.</p>
 </div></section>
 
 <section id="memories"><div class="wrap">
-<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2><p class="sub">Photos and videos with captions and dates. These tiles are labelled placeholders until real media is uploaded.</p></div>
+<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2></div>
 <div class="chips" id="chips"></div>
 <div class="mas" id="mas"></div></div>
 <dialog id="lb" aria-label="Memory preview"><div class="pic" id="lbp"></div><div class="cap"><h3 id="lbt"></h3><p id="lbd" style="color:var(--mut);margin:6px 0 0"></p></div><button class="btn" id="lbx" aria-label="Close preview">Close</button></dialog>
 </section>
 
 <section id="hall"><div class="wrap">
-<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2><p class="sub" style="margin-inline:auto">Winners are shown by year. Names are announced here once supplied.</p></div>
+<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2></div>
 <div class="yt" id="yt"></div><div class="hof" id="hof"></div></div></section>
 
 <section id="join" class="" ><div class="wrap jg">
