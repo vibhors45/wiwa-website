@@ -381,6 +381,18 @@ $('#cf').onsubmit=e=>{e.preventDefault();if(chk(e.target,['cn','ce','cs','cm']))
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(x=>io.observe(x));
 
+// live events and gallery from the database (placeholders stay when there is no data)
+if(window.WIWA){const W=window.WIWA,E=W.events||[],M=W.memories||[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(E.length){const evc=$('#evc'),wrap=document.createElement('div');wrap.id='evwrap';wrap.style.cssText='display:grid;gap:18px';evc.replaceWith(wrap);
+const fmt=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'Date to be announced';
+const draw=up=>{const l=E.filter(e=>e.status===(up?'upcoming':'past'));
+wrap.innerHTML=l.length?l.map(e=>`<div class="ev" style="border-style:solid"><div class="pic" style="${e.poster?`background:url('${esc(e.poster)}') center/cover`:'background:linear-gradient(135deg,#1a1050,#7c3aed)'}"></div><div class="b"><h3>${esc(e.title)}</h3><div class="meta"><span>${esc(fmt(e.starts_at))}</span><span>${esc(e.venue||'Venue to be announced')}</span>${e.category?`<span>${esc(e.category)}</span>`:''}</div>${e.description?`<p>${esc(e.description)}</p>`:''}${e.wiwa_contribution?`<p><b>WIWA's role:</b> ${esc(e.wiwa_contribution)}</p>`:''}${e.registration_url&&up?`<a class="btn pri" href="${esc(e.registration_url)}" target="_blank" rel="noopener noreferrer">Register</a>`:''}</div></div>`).join(''):`<div class="ev"><div class="pic" style="background:linear-gradient(135deg,#1a1050,#7c3aed)"></div><div class="b"><h3>${up?'No upcoming event yet':'No past events added yet'}</h3><p>${up?'New events will appear here as soon as they are announced.':'Past events will appear here.'}</p></div></div>`};
+draw(true);$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));draw(t.dataset.t==='up')})}
+if(M.length){const cs=['All',...new Set(M.map(m=>m.category).filter(Boolean))],hs=[220,300,260,340,240,300,280,230];
+$('#chips').innerHTML=cs.map((x,i)=>`<button class="chip" aria-pressed="${!i}" data-c="${esc(x)}">${esc(x)}</button>`).join('');
+$('#mas').innerHTML=M.map((m,i)=>`<button class="mi" data-c="${esc(m.category||'')}" data-i="${i}" style="height:${hs[i%8]}px;background:url('${esc(m.url)}') center/cover"><span>${esc(m.caption||'')}<em>${esc([m.category,m.taken_on].filter(Boolean).join(' · '))}</em></span></button>`).join('');
+$('#mas').onclick=e=>{const b=e.target.closest('.mi');if(!b)return;const m=M[+b.dataset.i];$('#lbp').style.background=`url('${m.url}') center/contain no-repeat`;$('#lbp').style.minHeight='60vh';$('#lbt').textContent=m.caption||'';$('#lbd').textContent=[m.category,m.taken_on].filter(Boolean).join(' · ');lb.showModal()}}}
 // enhancements
 (function(){
 const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);

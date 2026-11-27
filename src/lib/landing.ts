@@ -1,3 +1,4 @@
+
 // Fills the Team, Alumni and "Reach our team" sections of the landing page with people from Supabase.
 export type Person = {
   id: string; name: string; designation: string | null; category: string;
@@ -61,10 +62,25 @@ function reachCard(p: Person, i: number, base: string) {
 function fill(html: string, marker: string, inner: string) {
   if (!inner) return html; // nothing in the database: keep the built-in placeholders
   if (!html.includes(marker)) throw new Error('Landing marker not found: ' + marker);
-  return html.replace(marker, marker.replace('></div>', '>' + inner + '</div>'));
+  return html.replace(marker, () => marker.replace('></div>', () => '>' + inner + '</div>'));
 }
 
-export function renderLanding(html: string, people: Person[], storageBase: string) {
+export type EventRow = {
+  title: string; status: string; starts_at: string | null; venue: string | null; description: string | null;
+  wiwa_contribution: string | null; registration_url: string | null; poster_path: string | null; category: string | null;
+};
+export type MemoryRow = { path: string; caption: string | null; category: string | null; taken_on: string | null };
+
+// Events and gallery go to the page as JSON; the page script draws them. "<" is escaped so the JSON cannot close the script tag.
+function dataScript(events: EventRow[], memories: MemoryRow[], base: string) {
+  const data = {
+    events: events.map((e) => ({ ...e, registration_url: safeUrl(e.registration_url), poster: e.poster_path ? base + encodeURI(e.poster_path) : null, poster_path: undefined })),
+    memories: memories.map((m) => ({ caption: m.caption, category: m.category, taken_on: m.taken_on, url: base + encodeURI(m.path) })),
+  };
+  return `<script>window.WIWA=${JSON.stringify(data).replace(/</g, '\\u003c')};</script>`;
+}
+
+export function renderLanding(html: string, people: Person[], storageBase: string, events: EventRow[] = [], memories: MemoryRow[] = []) {
   const team = people.filter((p) => TEAM_CATS.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
   const alumni = people.filter((p) => p.category in ALUMNI_LABEL);
   let out = html;
@@ -74,5 +90,6 @@ export function renderLanding(html: string, people: Person[], storageBase: strin
   out = fill(out, '<div class="team" id="people"></div>', cards.join(''));
   out = fill(out, '<div class="team" id="alum"></div>', alumni.map((p, i) => alumniCard(p, i, storageBase)).join(''));
   out = fill(out, '<div class="reach" id="reach"></div>', team.slice(0, 9).map((p, i) => reachCard(p, i, storageBase)).join(''));
+  if (events.length || memories.length) out = out.replace('<script>', () => dataScript(events, memories, storageBase) + '<script>'); // must run before the page script
   return out;
 }
