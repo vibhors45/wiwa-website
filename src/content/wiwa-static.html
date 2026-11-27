@@ -35,7 +35,13 @@ section{padding:96px 0;position:relative}
 nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(8,5,17,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.5rem var(--serif)}
-.logo i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pur),var(--crim) 70%,var(--red));display:grid;place-items:center;font-style:normal;font-size:1.05rem}
+.logo img{width:46px;height:46px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(233,201,143,.45),0 0 42px rgba(217,38,79,.28);transition:transform .3s,box-shadow .3s}
+.logo:hover img{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(233,201,143,.65),0 0 56px rgba(217,38,79,.4)}
+.wm{display:block;width:clamp(210px,36vw,380px);height:auto;margin:0 0 22px;filter:drop-shadow(0 0 14px rgba(233,201,143,.38)) drop-shadow(0 0 38px rgba(217,38,79,.42));animation:wmglow 5s ease-in-out infinite alternate}
+@keyframes wmglow{to{filter:drop-shadow(0 0 20px rgba(233,201,143,.6)) drop-shadow(0 0 54px rgba(217,38,79,.6))}}
+.fl{width:54px;height:54px;border-radius:50%;vertical-align:middle;margin-right:14px;box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(233,201,143,.35)}
+.fw{height:48px;width:auto;vertical-align:middle;filter:drop-shadow(0 0 12px rgba(217,38,79,.45))}
+.fbrand{display:flex;align-items:center;margin-bottom:12px}
 .links{display:flex;gap:4px;align-items:center}
 .links a{font-size:.9rem;font-weight:600;text-decoration:none;padding:8px 11px;border-radius:99px;color:var(--mut);transition:color .2s,background .2s}
 .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
@@ -202,7 +208,7 @@ nav a.act{color:var(--gold)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
-<a class="logo" href="#home" aria-label="WIWA home"><i>🎙</i>WIWA</a>
+<a class="logo" href="#home" aria-label="WIWA home"><img src="/logo.png" width="46" height="46" alt="WIWA SRMCEM logo">WIWA</a>
 <button class="burger" aria-expanded="false" aria-controls="lk">Menu</button>
 <div class="links" id="lk">
 <a href="#home">Home</a><a href="#about">About WIWA</a><a href="#what">What We Do</a><a href="#team">Our Team</a><a href="#alumni">Alumni</a><a href="#events">Events</a><a href="#memories">Core Memories</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact Us</a><a class="cta" href="#join">Join WIWA</a>
@@ -212,6 +218,7 @@ nav a.act{color:var(--gold)}
 <section id="home"><div class="glow"></div>
 <div class="wrap hero">
 <div>
+<img class="wm" src="/wordmark.png" width="758" height="184" alt="WIWA – The Compering Cell" fetchpriority="high">
 <h1><span>WE INTERACT</span><span>WITH AUDIENCE</span></h1>
 <p class="tagline">Where Voices Find Confidence and Every Stage Becomes an Opportunity.</p>
 <p class="d">From hosting grand college events to developing confident speakers, WIWA empowers students to express, connect and command the stage.</p>
@@ -329,7 +336,7 @@ nav a.act{color:var(--gold)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><div><b style="color:#fff;font-family:var(--serif);font-size:1.2rem">WIWA</b><br>We Interact With Audience · SRMCEM, Lucknow</div>
+<footer><div class="wrap"><div><div class="fbrand"><img class="fl" src="/logo.png" width="54" height="54" alt="WIWA SRMCEM logo"><img class="fw" src="/wordmark.png" width="758" height="184" alt="WIWA – The Compering Cell" loading="lazy"></div>We Interact With Audience · SRMCEM, Lucknow</div>
 <div><a href="#about">About</a><a href="#team">Team</a><a href="#events">Events</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact</a></div></div></footer>
 
 <script>
