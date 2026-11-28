@@ -1,22 +1,24 @@
 import { revalidatePath } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase/server';
-import { uploadPhoto } from '@/lib/people';
+import { redirect } from 'next/navigation';
+import { okPath } from '@/lib/people';
+import PhotoField from '@/components/PhotoField';
 
 const CATS = ['Anchoring', 'Celebrations', 'Workshops', 'Team', 'Behind the scenes'];
 
 async function add(fd: FormData) {
   'use server';
   const sb = await supabaseServer();
-  const files = fd.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0).slice(0, 10);
+  const paths = fd.getAll('photo_paths').map((p) => okPath(p, 'gallery')).filter((p): p is string => !!p).slice(0, 10);
   const category = CATS.includes(String(fd.get('category'))) ? String(fd.get('category')) : CATS[0];
   const caption = String(fd.get('caption') ?? '').trim().slice(0, 200) || null;
   const taken = String(fd.get('taken_on') ?? '');
   const taken_on = /^\d{4}-\d{2}-\d{2}$/.test(taken) ? taken : null;
-  for (const f of files) {
-    const path = await uploadPhoto(sb, f);
-    if (path) await sb.from('media_items').insert({ kind: 'image', path, caption, category, taken_on });
-  }
+  if (!paths.length) redirect('/admin/gallery?error=' + encodeURIComponent('Choose at least one photo and wait for it to finish uploading.'));
+  const { error } = await sb.from('media_items').insert(paths.map((path) => ({ kind: 'image', path, caption, category, taken_on })));
+  if (error) redirect('/admin/gallery?error=' + encodeURIComponent('Could not save: ' + error.message.slice(0, 140)));
   revalidatePath('/admin/gallery'); revalidatePath('/');
+  redirect('/admin/gallery');
 }
 async function remove(fd: FormData) {
   'use server';
@@ -28,12 +30,14 @@ async function remove(fd: FormData) {
   revalidatePath('/admin/gallery'); revalidatePath('/');
 }
 
-export default async function AdminGallery() {
+export default async function AdminGallery({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
   const { data: items } = await (await supabaseServer()).from('media_items').select('*').order('created_at', { ascending: false });
   const base = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/media/`;
   return <><h1>Core Memories (gallery)</h1>
+    {error && <p className="card" role="alert" style={{ marginBottom: 16 }}>{error}</p>}
     <form action={add} className="card" style={{ display: 'grid', gap: 10, marginBottom: 24 }}>
-      <div className="row"><label>Photos (up to 10 at once, max 3 MB each)<input name="photos" type="file" accept="image/*" multiple required /></label>
+      <div className="row"><PhotoField name="photo_paths" folder="gallery" label="Photos (up to 10 at once, any size)" multiple required />
         <select name="category">{CATS.map((c) => <option key={c}>{c}</option>)}</select>
         <label>Date<input name="taken_on" type="date" /></label></div>
       <input name="caption" placeholder="Caption (used for every photo in this upload)" />

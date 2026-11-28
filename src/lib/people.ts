@@ -48,3 +48,9 @@ export async function uploadPhoto(sb: Storage, file: FormDataEntryValue | null) 
   const up = await sb.storage.from('media').upload(path, file, { contentType: file.type });
   return up.error ? undefined : path;
 }
+
+// Photos are uploaded by the browser straight to Supabase. The server only receives the stored path, so check its shape.
+export function okPath(v: FormDataEntryValue | null, folder: string) {
+  const s = String(v ?? '');
+  return new RegExp('^' + folder + '/[0-9a-f-]{36}\\.(jpg|png|webp)$', 'i').test(s) ? s : null;
+}

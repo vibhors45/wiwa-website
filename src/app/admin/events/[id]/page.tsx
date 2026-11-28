@@ -2,7 +2,8 @@ import { notFound, redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase/server';
 import { STATUSES, parseEvent, toInput } from '@/lib/events';
-import { uploadPhoto } from '@/lib/people';
+import { okPath } from '@/lib/people';
+import PhotoField from '@/components/PhotoField';
 
 async function save(fd: FormData) {
   'use server';
@@ -11,7 +12,7 @@ async function save(fd: FormData) {
   if (!data) redirect(`/admin/events/${id}?e=1`);
   const sb = await supabaseServer();
   const { data: old } = await sb.from('events').select('poster_path').eq('id', id).maybeSingle();
-  const poster = await uploadPhoto(sb, fd.get('poster'));
+  const poster = okPath(fd.get('poster_path'), 'events');
   const { error } = await sb.from('events').update({ ...data, ...(poster ? { poster_path: poster } : {}) }).eq('id', id);
   if (error) redirect(`/admin/events/${id}?e=1`);
   if (poster && old?.poster_path) await sb.storage.from('media').remove([old.poster_path]);
@@ -42,7 +43,7 @@ export default async function EditEvent(props: { params: Promise<{ id: string }>
       <input name="registration_url" defaultValue={ev.registration_url ?? ''} placeholder="Registration link (https://...)" />
       <div className="row" style={{ alignItems: 'center' }}>
         {poster && <img src={poster} alt="Poster" style={{ maxWidth: 140, borderRadius: 10, flex: '0 0 auto' }} />}
-        <label>Replace poster (optional, max 3 MB)<input name="poster" type="file" accept="image/*" /></label></div>
+        <PhotoField name="poster_path" folder="events" label="Replace poster (optional, any size)" /></div>
       {e && <small style={{ color: 'var(--rose)' }}>Could not save. Check the title and that the registration link starts with https://.</small>}
       <button className="btn" style={{ justifySelf: 'start' }}>Save changes</button></form></>;
 }

@@ -1,7 +1,8 @@
 import { notFound, redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase/server';
-import { CATS, parsePerson, uploadPhoto } from '@/lib/people';
+import { CATS, parsePerson, okPath } from '@/lib/people';
+import PhotoField from '@/components/PhotoField';
 
 async function save(fd: FormData) {
   'use server';
@@ -11,7 +12,7 @@ async function save(fd: FormData) {
   if (!data) redirect(`/admin/team/${id}?e=1&from=${from}`);
   const sb = await supabaseServer();
   const { data: old } = await sb.from('people').select('photo_path').eq('id', id).maybeSingle();
-  const newPhoto = await uploadPhoto(sb, fd.get('photo'));
+  const newPhoto = okPath(fd.get('photo_path'), 'people');
   const { error } = await sb.from('people').update({ ...data, ...(newPhoto ? { photo_path: newPhoto } : {}) }).eq('id', id);
   if (error) redirect(`/admin/team/${id}?e=1&from=${from}`);
   if (newPhoto && old?.photo_path) await sb.storage.from('media').remove([old.photo_path]);
@@ -55,7 +56,7 @@ export default async function EditPerson(props: { params: Promise<{ id: string }
         <input name="linkedin_url" defaultValue={p.linkedin_url ?? ''} placeholder="LinkedIn URL" /></div>
       <div className="row" style={{ alignItems: 'center' }}>
         <div className="av" style={{ margin: 0, flex: '0 0 72px', minWidth: 72 }}>{photo ? <img src={photo} alt={p.name} /> : p.name.slice(0, 2).toUpperCase()}</div>
-        <label>Replace photo (optional, max 3 MB)<input name="photo" type="file" accept="image/*" /></label></div>
+        <PhotoField name="photo_path" folder="people" label="Replace photo (optional, any size)" /></div>
       {e && <small style={{ color: 'var(--rose)' }}>Could not save. Check the name, LinkedIn link (must start with https://) and try again.</small>}
       <button className="btn" style={{ justifySelf: 'start' }}>Save changes</button></form>
     <details className="card" style={{ maxWidth: 720, marginTop: 18 }}><summary style={{ cursor: 'pointer', color: 'var(--rose)', fontWeight: 700 }}>Delete this person</summary>

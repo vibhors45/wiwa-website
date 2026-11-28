@@ -1,6 +1,8 @@
 import { revalidatePath } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase/server';
-import { parsePerson, uploadPhoto } from '@/lib/people';
+import { redirect } from 'next/navigation';
+import { parsePerson, okPath } from '@/lib/people';
+import PhotoField from '@/components/PhotoField';
 import PersonCard from '../PersonCard';
 
 function refresh() { ['/admin/former', '/admin/team', '/team', '/team/former', '/team/members', '/team/coordinators', '/'].forEach((p) => revalidatePath(p)); }
@@ -10,11 +12,12 @@ async function add(fd: FormData) {
   'use server';
   fd.set('category', 'veteran');
   const data = parsePerson(fd);
-  if (!data) return;
+  if (!data) redirect('/admin/former?error=' + encodeURIComponent('Please check the form: the name, LinkedIn link (https://) and order need valid values.'));
   const sb = await supabaseServer();
-  const photo_path = await uploadPhoto(sb, fd.get('photo'));
-  await sb.from('people').insert({ ...data, photo_path });
+  const { error } = await sb.from('people').insert({ ...data, photo_path: okPath(fd.get('photo_path'), 'people') });
+  if (error) redirect('/admin/former?error=' + encodeURIComponent('Could not save: ' + error.message.slice(0, 140)));
   refresh();
+  redirect('/admin/former');
 }
 async function setStatus(fd: FormData) {
   'use server';
@@ -35,13 +38,15 @@ async function remove(fd: FormData) {
   refresh();
 }
 
-export default async function AdminFormer() {
+export default async function AdminFormer({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
   const sb = await supabaseServer();
   const { data } = await sb.from('people').select('*').eq('category', 'veteran').order('display_order').order('name');
   const people = data ?? [];
   return <>
     <span className="tag">People</span><h1>Former leaders</h1>
     <p className="lead">Shown on the public page <a href="/team/former" target="_blank">/team/former</a>. Archived people are hidden from the website but kept here.</p>
+    {error && <p className="card" role="alert" style={{ marginBottom: 16 }}>{error}</p>}
     <details className="panel" style={{ marginBottom: 22 }} open={people.length === 0}><summary>Add a former leader</summary>
       <form action={add}>
         <div className="row"><label>Full name *<input name="name" placeholder="Full name" required /></label>
@@ -49,7 +54,7 @@ export default async function AdminFormer() {
         <div className="row"><label>Batch<input name="batch" placeholder="2019-2023" /></label><label>Company<input name="company" placeholder="Optional" /></label>
           <label>Department<input name="department" placeholder="e.g. CSE" /></label><label>Display order<input name="display_order" type="number" placeholder="100" /></label></div>
         <div className="row"><label>Academic year<input name="academic_year" /></label><label>LinkedIn URL<input name="linkedin_url" placeholder="https://…" /></label>
-          <label>Photo (max 3 MB)<input name="photo" type="file" accept="image/*" /></label></div>
+          <PhotoField name="photo_path" folder="people" label="Photo (any size)" /></div>
         <button className="btn" style={{ justifySelf: 'start' }}>Add former leader</button>
       </form></details>
     <div className="adm-sec"><h2>All former leaders</h2><span>{people.length}</span></div>
