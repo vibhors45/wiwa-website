@@ -19,6 +19,20 @@ async function save(fd: FormData) {
   redirect(from === 'former' ? '/admin/former' : '/admin/team');
 }
 
+async function remove(fd: FormData) {
+  'use server';
+  const id = String(fd.get('id'));
+  const from = fd.get('from') === 'former' ? 'former' : 'team';
+  const sb = await supabaseServer();
+  const { data: old } = await sb.from('people').select('photo_path').eq('id', id).maybeSingle();
+  if (old) {
+    const { error } = await sb.from('people').delete().eq('id', id);
+    if (!error && old.photo_path) await sb.storage.from('media').remove([old.photo_path]);
+  }
+  revalidatePath('/admin/team'); revalidatePath('/admin/former'); revalidatePath('/team'); revalidatePath('/team/former'); revalidatePath('/team/members'); revalidatePath('/team/coordinators'); revalidatePath('/');
+  redirect(from === 'former' ? '/admin/former' : '/admin/team');
+}
+
 export default async function EditPerson(props: { params: Promise<{ id: string }>; searchParams: Promise<{ e?: string; from?: string }> }) {
   const { id } = await props.params;
   const { e, from: fromQ } = await props.searchParams;
@@ -43,5 +57,9 @@ export default async function EditPerson(props: { params: Promise<{ id: string }
         <div className="av" style={{ margin: 0, flex: '0 0 72px', minWidth: 72 }}>{photo ? <img src={photo} alt={p.name} /> : p.name.slice(0, 2).toUpperCase()}</div>
         <label>Replace photo (optional, max 3 MB)<input name="photo" type="file" accept="image/*" /></label></div>
       {e && <small style={{ color: 'var(--rose)' }}>Could not save. Check the name, LinkedIn link (must start with https://) and try again.</small>}
-      <button className="btn" style={{ justifySelf: 'start' }}>Save changes</button></form></>;
+      <button className="btn" style={{ justifySelf: 'start' }}>Save changes</button></form>
+    <details className="card" style={{ maxWidth: 720, marginTop: 18 }}><summary style={{ cursor: 'pointer', color: 'var(--rose)', fontWeight: 700 }}>Delete this person</summary>
+      <form action={remove} style={{ marginTop: 12, display: 'grid', gap: 10 }}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="from" value={from} />
+        <small>This permanently removes {p.name} and their photo. To hide them from the website without losing the details, use Archive instead.</small>
+        <button className="btn danger" style={{ justifySelf: 'start' }}>Yes, delete permanently</button></form></details></>;
 }

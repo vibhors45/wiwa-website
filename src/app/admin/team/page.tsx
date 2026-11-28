@@ -23,6 +23,18 @@ async function setStatus(fd: FormData) {
   refresh();
 }
 
+// Permanent delete for any person, and the stored photo goes with them.
+async function remove(fd: FormData) {
+  'use server';
+  const id = String(fd.get('id'));
+  const sb = await supabaseServer();
+  const { data: old } = await sb.from('people').select('photo_path').eq('id', id).maybeSingle();
+  if (!old) return;
+  const { error } = await sb.from('people').delete().eq('id', id);
+  if (!error && old.photo_path) await sb.storage.from('media').remove([old.photo_path]);
+  refresh();
+}
+
 export default async function AdminTeam() {
   const sb = await supabaseServer();
   const { data } = await sb.from('people').select('*').order('display_order').order('name');
@@ -45,7 +57,7 @@ export default async function AdminTeam() {
     {groups.length === 0 && <div className="empty">No people yet. Add the first person above.</div>}
     {groups.map((g) => <section key={g.c} id={`c-${g.c}`}>
       <div className="adm-sec"><h2>{LABEL[g.c]}</h2><span>{g.rows.length} {g.rows.length === 1 ? 'person' : 'people'}</span></div>
-      <div className="grid">{g.rows.map((p) => <PersonCard key={p.id} p={p} setStatus={setStatus} />)}</div>
+      <div className="grid">{g.rows.map((p) => <PersonCard key={p.id} p={p} setStatus={setStatus} remove={remove} />)}</div>
     </section>)}
   </>;
 }
