@@ -29,7 +29,7 @@ export default async function AdminTeam() {
   const people = data ?? [];
   const groups = CATS.map((c) => ({ c, rows: people.filter((p) => p.category === c) })).filter((g) => g.rows.length);
   return <>
-    <h1>Team</h1><p className="lead">Everyone shown on the website: leadership, heads, coordinators, members, former leaders, placed seniors and alumni.</p>
+    <span className="tag">People</span><h1>Team</h1><p className="lead">Everyone shown on the website: leadership, heads, coordinators, members, former leaders, placed seniors and alumni.</p>
     <details className="panel" style={{ marginBottom: 22 }}><summary>Add a person</summary>
       <form action={add}>
         <div className="row"><label>Full name *<input name="name" placeholder="e.g. Anant Joshi" required /></label>

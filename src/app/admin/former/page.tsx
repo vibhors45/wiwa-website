@@ -40,7 +40,7 @@ export default async function AdminFormer() {
   const { data } = await sb.from('people').select('*').eq('category', 'veteran').order('display_order').order('name');
   const people = data ?? [];
   return <>
-    <h1>Former leaders</h1>
+    <span className="tag">People</span><h1>Former leaders</h1>
     <p className="lead">Shown on the public page <a href="/team/former" target="_blank">/team/former</a>. Archived people are hidden from the website but kept here.</p>
     <details className="panel" style={{ marginBottom: 22 }} open={people.length === 0}><summary>Add a former leader</summary>
       <form action={add}>

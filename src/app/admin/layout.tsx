@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { supabaseServer } from '@/lib/supabase/server';
 import AdminNav from './AdminNav';
 export const metadata = { title: 'WIWA admin', robots: { index: false, follow: false } };
+const FONTS = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Figtree:wght@400;500;600;700&display=swap';
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const sb = await supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
@@ -11,12 +12,21 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!prof) return <main className="wrap"><h1>No access</h1><p>This account is not an admin. Ask a super admin to add you.</p></main>;
   async function out() { 'use server'; await (await supabaseServer()).auth.signOut(); redirect('/login'); }
   return <div className="adm">
-    <aside className="adm-side">
-      <div className="adm-brand"><span>W</span><div>WIWA<small>Admin</small></div></div>
-      <AdminNav />
-      <div className="adm-foot"><div className="mail"><b>{user.email}</b>{prof.role.replace('_', ' ')}</div>
-        <form action={out}><button className="btn ghost">Sign out</button></form></div>
-    </aside>
-    <main className="adm-main">{children}</main>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+    <link rel="stylesheet" href={FONTS} />
+    <header className="adm-top">
+      <a className="adm-logo" href="/admin"><img src="/logo.png" width={46} height={46} alt="WIWA SRMCEM logo" />WIWA</a>
+      <span className="adm-badge">Admin</span>
+      <div className="adm-top-r">
+        <div className="adm-who"><b>{user.email}</b>{prof.role.replace('_', ' ')}</div>
+        <a className="btn gold sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+        <form action={out}><button className="btn ghost sm">Sign out</button></form>
+      </div>
+    </header>
+    <div className="adm-body">
+      <aside className="adm-side"><AdminNav /></aside>
+      <main className="adm-main">{children}</main>
+    </div>
   </div>;
 }

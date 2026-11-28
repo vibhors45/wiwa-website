@@ -20,7 +20,5 @@ export default function AdminNav() {
       <div className="adm-grp">{g.label}</div>
       {g.items.map((i) => <a key={i.href} href={i.href} className="adm-link" aria-current={on(i.href) ? 'page' : undefined}><i>{i.icon}</i>{i.label}</a>)}
     </div>)}
-    <div className="adm-grp">Site</div>
-    <a href="/" target="_blank" rel="noopener" className="adm-link"><i>↗</i>View site</a>
   </>;
 }
