@@ -39,7 +39,10 @@ export default function PhotoField({ name, folder, label, multiple = false, requ
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
     if (!url || !key) { setMsg('Supabase keys are missing in the Vercel settings.'); return; }
     ref.current?.setCustomValidity('Please wait, the photo is still uploading.');
-    const sb = createBrowserClient(url, key);
+    // Talk to Supabase through this site (/sb), not directly. Some Indian networks block supabase.co.
+    // The cookie name is kept the same as the server's so the browser finds the admin login.
+    const projectRef = new URL(url).hostname.split('.')[0];
+    const sb = createBrowserClient(window.location.origin + '/sb', key, { cookieOptions: { name: `sb-${projectRef}-auth-token` } });
     const done: string[] = [];
     try {
       for (let i = 0; i < files.length; i++) {
