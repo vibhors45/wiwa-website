@@ -28,5 +28,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="adm-side"><AdminNav /></aside>
       <main className="adm-main">{children}</main>
     </div>
+    <footer className="adm-foot"><div className="adm-foot-in">
+      <div><div className="adm-fbrand"><img className="fl" src="/logo.png" width={54} height={54} alt="WIWA SRMCEM logo" />
+        <img className="fw" src="/wordmark.png" width={758} height={184} alt="WIWA – The Compering Cell" /></div>We Interact With Audience · SRMCEM, Lucknow</div>
+      <div><a href="/admin">Dashboard</a><a href="/" target="_blank" rel="noopener">View site</a></div>
+    </div></footer>
   </div>;
 }
