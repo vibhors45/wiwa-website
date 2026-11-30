@@ -21,7 +21,9 @@ export function rank(d: string | null) {
   if (t.includes('social')) return 4;
   return 50;
 }
-const ALUMNI_LABEL: Record<string, string> = { placed_senior: 'Placed senior', alumni: 'Alumni' };
+// Placed seniors are shown as alumni too: the site has one "Alumni" group, with the company shown when there is one.
+const ALUMNI_CATS = ['alumni', 'placed_senior'];
+const isRoleLabel = (d: string | null) => /^(alumni|alumnus|alumna|placed senior)$/i.test((d ?? '').trim());
 
 // Names come from the database, so every value is escaped before it goes into HTML.
 const esc = (v: unknown) =>
@@ -46,12 +48,9 @@ function teamCard(p: Person, i: number, base: string) {
 }
 
 function alumniCard(p: Person, i: number, base: string) {
-  const label = ALUMNI_LABEL[p.category] ?? 'Alumni';
-  const role = [p.designation, p.company].filter(Boolean).join(', ');
+  const role = [isRoleLabel(p.designation) ? null : p.designation, p.company].filter(Boolean).join(', ');
   const ln = safeUrl(p.linkedin_url);
-  // Every placed person is also an alumnus, but not every alumnus is placed.
-  const tags = p.category === 'placed_senior' || p.company ? 'Placed senior|Alumni' : 'Alumni';
-  return `<article class="pc rv" data-c="${esc(tags)}">${avatar(p, i, base)}<h3>${esc(p.name)}</h3><div class="r">${esc(role) || '&nbsp;'}</div><div class="y">${esc([label, p.batch].filter(Boolean).join(' · '))}</div>` +
+  return `<article class="pc rv" data-c="Alumni">${avatar(p, i, base)}<h3>${esc(p.name)}</h3><div class="r">${esc(role) || '&nbsp;'}</div><div class="y">${esc(['Alumni', p.batch].filter(Boolean).join(' · '))}</div>` +
     (ln ? `<div class="y"><a class="ln" href="${esc(ln)}" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>` : '') + `</article>`;
 }
 
@@ -117,7 +116,7 @@ function seoHead(settings: Record<string, string>) {
 
 export function renderLanding(html: string, people: Person[], storageBase: string, events: EventRow[] = [], memories: MemoryRow[] = [], awards: AwardRow[] = [], timeline: TimelineRow[] = [], drive: DriveRow | null = null, settings: Record<string, string> = {}) {
   const team = people.filter((p) => TEAM_CATS.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
-  const alumni = people.filter((p) => p.category in ALUMNI_LABEL);
+  const alumni = people.filter((p) => ALUMNI_CATS.includes(p.category));
   let out = html;
   // Top tier (Secretary, Joint Secretary) on its own row, then the heads below.
   const cut = team.filter((p) => rank(p.designation) <= 1).length;
@@ -125,7 +124,9 @@ export function renderLanding(html: string, people: Person[], storageBase: strin
   out = fill(out, '<div class="team" id="people"></div>', cards.join(''));
   out = fill(out, '<div class="team" id="alum"></div>', alumni.map((p, i) => alumniCard(p, i, storageBase)).join(''));
   out = fill(out, '<div class="reach" id="reach"></div>', team.slice(0, 9).map((p, i) => reachCard(p, i, storageBase)).join(''));
-  out = out.replace('</head>', () => seoHead(settings) + '\n</head>');
+  // One Alumni group: hide the All / Placed seniors / Alumni buttons (hidden, not removed, so the page script keeps working) and fix the wording.
+  out = out.replace('</head>', () => seoHead(settings) + '\n<style>#achips{display:none!important}</style>\n</head>');
+  out = out.split('Placed Seniors and Alumni').join('Alumni').split('WIWA seniors who are placed and alumni who carry the stage with them.').join('WIWA alumni who carry the stage with them.');
   out = out.replace('<script>', () => dataScript(events, memories, awards, timeline, drive, settings, storageBase) + '<script>'); // must run before the page script
   return out;
 }

@@ -77,14 +77,15 @@ export default async function Team() {
               const [c1, c2] = PALETTE[i % PALETTE.length];
               const info = [p.batch, p.department, p.academic_year].filter(Boolean).join(' · ');
               const ln = safeUrl(p.linkedin_url);
-              const tag = p.category === 'alumni' ? 'Alumni' : p.category === 'placed_senior' ? 'Placed senior' : null;
+              const tag = p.category === 'alumni' || p.category === 'placed_senior' ? 'Alumni' : null;
+              const role = /^(alumni|alumnus|alumna|placed senior)$/i.test((p.designation ?? '').trim()) ? null : p.designation;
               return (
                 <article className="tp-card" key={p.id}>
                   <div className="tp-av" style={{ ['--c1' as string]: c1, ['--c2' as string]: c2 }}>
                     {p.photo_path ? <img src={base + encodeURI(p.photo_path)} alt={p.name} loading="lazy" /> : initials(p.name)}
                   </div>
                   <h2>{p.name}</h2>
-                  {p.designation && <div className="tp-r">{p.designation}</div>}
+                  {role && <div className="tp-r">{role}</div>}
                   {info && <div className="tp-y">{info}</div>}
                   {tag && <div className="tp-y">{tag}</div>}
                   {ln && <div className="tp-y"><a className="tp-ln" href={ln} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>}
