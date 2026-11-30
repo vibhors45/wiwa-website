@@ -34,6 +34,20 @@ async function addYear(fd: FormData) {
     { onConflict: 'year,category', ignoreDuplicates: true });
   done();
 }
+async function removeYear(fd: FormData) {
+  'use server';
+  const year = Number(fd.get('year'));
+  if (!Number.isInteger(year) || year < 2000 || year > 2100) redirect('/admin/hall-of-fame?error=' + encodeURIComponent('That year is not valid.'));
+  const sb = await supabaseServer();
+  const { data: rows } = await sb.from('awards').select('photo_path').eq('year', year);
+  const { error } = await sb.from('awards').delete().eq('year', year);
+  if (error) redirect('/admin/hall-of-fame?error=' + encodeURIComponent('Could not remove ' + year + ': ' + error.message.slice(0, 140)));
+  // The year is gone, so its photos are no longer needed in storage.
+  const paths = (rows ?? []).map((r) => r.photo_path).filter((x): x is string => !!x);
+  if (paths.length) await sb.storage.from('media').remove(paths);
+  done();
+  redirect('/admin/hall-of-fame');
+}
 
 export default async function AdminHall({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
@@ -44,7 +58,18 @@ export default async function AdminHall({ searchParams }: { searchParams: Promis
     {error && <p className="card" role="alert" style={{ marginBottom: 16 }}>{error}</p>}
     <form action={addYear} className="row" style={{ marginBottom: 24 }}>
       <input name="year" type="number" placeholder="Add a year, e.g. 2027" required /><button className="btn" style={{ flex: '0 0 auto' }}>Add year</button></form>
-    {years.map((y) => <section key={y}><h2 style={{ marginTop: 28 }}>{y}</h2>
+    {years.map((y) => <section key={y}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
+        <h2 style={{ margin: 0 }}>{y}</h2>
+        <details>
+          <summary className="btn ghost" style={{ cursor: 'pointer', listStyle: 'none' }}>Remove year</summary>
+          <form action={removeYear} className="card" style={{ marginTop: 8, maxWidth: 360 }}>
+            <input type="hidden" name="year" value={y} />
+            <p style={{ margin: '0 0 10px' }}>This deletes both {y} winners with their names, photos and quotes from the website. It cannot be undone.</p>
+            <button className="btn" style={{ background: '#b4163a' }}>Yes, remove {y}</button>
+          </form>
+        </details>
+      </div>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(300px,1fr))' }}>
         {(awards ?? []).filter((a) => a.year === y).map((a) => <form action={save} className="card" key={a.id} style={{ display: 'grid', gap: 10 }}>
           <input type="hidden" name="id" value={a.id} />
