@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description: 'Meet the individuals who lead, manage and strengthen WIWA, the anchoring and public-speaking club of SRMCEM.',
 };
 
-// One flat list, no category headings. Remove 'placed_senior' and 'alumni' from this list to hide them here.
-const ORDER = ['leadership', 'head', 'coordinator', 'member', 'veteran', 'placed_senior', 'alumni'];
+// One flat list of the current team, no category headings. Former leaders and alumni have their own places on the site.
+const ORDER = ['leadership', 'head', 'coordinator', 'member'];
 const PALETTE: [string, string][] = [['#9b3fd1', '#d9264f'], ['#6e0b24', '#d98a4a'], ['#b4163a', '#9b3fd1'], ['#1f6f78', '#6b2a8f'], ['#7a2a8f', '#c2415f'], ['#a3173a', '#d98a4a']];
 const safeUrl = (u: string | null) => (u && /^https?:\/\//i.test(u.trim()) ? u.trim() : null);
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
@@ -77,17 +77,14 @@ export default async function Team() {
               const [c1, c2] = PALETTE[i % PALETTE.length];
               const info = [p.batch, p.department, p.academic_year].filter(Boolean).join(' · ');
               const ln = safeUrl(p.linkedin_url);
-              const tag = p.category === 'alumni' || p.category === 'placed_senior' ? 'Alumni' : null;
-              const role = /^(alumni|alumnus|alumna|placed senior)$/i.test((p.designation ?? '').trim()) ? null : p.designation;
               return (
                 <article className="tp-card" key={p.id}>
                   <div className="tp-av" style={{ ['--c1' as string]: c1, ['--c2' as string]: c2 }}>
                     {p.photo_path ? <img src={base + encodeURI(p.photo_path)} alt={p.name} loading="lazy" /> : initials(p.name)}
                   </div>
                   <h2>{p.name}</h2>
-                  {role && <div className="tp-r">{role}</div>}
+                  {p.designation && <div className="tp-r">{p.designation}</div>}
                   {info && <div className="tp-y">{info}</div>}
-                  {tag && <div className="tp-y">{tag}</div>}
                   {ln && <div className="tp-y"><a className="tp-ln" href={ln} target="_blank" rel="noopener noreferrer">LinkedIn</a></div>}
                 </article>
               );
