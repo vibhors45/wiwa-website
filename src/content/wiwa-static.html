@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{if(sessionStorage.getItem('wiwa-intro')||location.hash||matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('ni');if(/[?&]intro/.test(location.search))document.documentElement.classList.remove('ni')}catch(e){}</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WIWA – We Interact With Audience | SRMCEM</title>
@@ -35,13 +37,7 @@ section{padding:96px 0;position:relative}
 nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:rgba(8,5,17,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.5rem var(--serif)}
-.logo img{width:46px;height:46px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(233,201,143,.45),0 0 42px rgba(217,38,79,.28);transition:transform .3s,box-shadow .3s}
-.logo:hover img{transform:rotate(-6deg) scale(1.06);box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(233,201,143,.65),0 0 56px rgba(217,38,79,.4)}
-.wm{display:block;width:clamp(210px,36vw,380px);height:auto;margin:0 0 22px;filter:drop-shadow(0 0 14px rgba(233,201,143,.38)) drop-shadow(0 0 38px rgba(217,38,79,.42));animation:wmglow 5s ease-in-out infinite alternate}
-@keyframes wmglow{to{filter:drop-shadow(0 0 20px rgba(233,201,143,.6)) drop-shadow(0 0 54px rgba(217,38,79,.6))}}
-.fl{width:54px;height:54px;border-radius:50%;vertical-align:middle;margin-right:14px;box-shadow:0 0 0 2px var(--gold),0 0 20px rgba(233,201,143,.35)}
-.fw{height:48px;width:auto;vertical-align:middle;filter:drop-shadow(0 0 12px rgba(217,38,79,.45))}
-.fbrand{display:flex;align-items:center;margin-bottom:12px}
+.logo i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--pur),var(--crim) 70%,var(--red));display:grid;place-items:center;font-style:normal;font-size:1.05rem}
 .links{display:flex;gap:4px;align-items:center}
 .links a{font-size:.9rem;font-weight:600;text-decoration:none;padding:8px 11px;border-radius:99px;color:var(--mut);transition:color .2s,background .2s}
 .links a:hover{color:#fff;background:rgba(255,255,255,.08)}
@@ -145,9 +141,6 @@ dialog button{position:absolute;top:12px;right:12px}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .cat{padding:20px;border-radius:18px;border:1px dashed rgba(23,26,69,.3);font-size:.95rem}
 .cat b{display:block;color:var(--link);margin-bottom:4px}
-a.cat{display:block;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
-a.cat:hover,a.cat:focus-visible{transform:translateY(-3px);box-shadow:0 10px 26px rgba(110,11,36,.15);border-style:solid}
-a.cat .go{display:block;margin-top:10px;font-weight:700;color:var(--link)}
 @media(max-width:900px){.team,.cats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.team,.cats{grid-template-columns:1fr}}
 /* JOIN */
 #join{background:linear-gradient(150deg,#3d1042,#150a22 55%,#4d0818);overflow:hidden}
@@ -177,7 +170,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
 .light input,.light select,.light textarea{background:#fff;border-color:rgba(23,26,69,.2);color:var(--link)}
 .light .fm{background:var(--lcard);border-color:rgba(23,26,69,.09)}
 .light .err{color:#be123c}
-.soc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}
+.soc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .soc a{padding:18px;border-radius:16px;text-decoration:none;font-weight:700;background:var(--link);color:#fff;text-align:center;transition:transform .25s}
 .soc a:hover{transform:translateY(-3px)}
 .soc a small{display:block;font-weight:500;opacity:.7}
@@ -206,12 +199,47 @@ footer a{margin-right:16px;text-decoration:none}
 #glow{position:absolute;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(217,38,79,.22),rgba(155,63,209,.12) 45%,transparent 70%);pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;left:50%;top:40%}
 nav a.act{color:var(--gold)}
 .tilt{transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
-.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--gold);color:#1a0a25;padding:10px 16px;border-radius:99px;font-weight:700}.skip:focus{left:12px}\n:focus-visible{outline:2px solid var(--gold);outline-offset:3px}\n</style>
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--gold);color:#1a0a25;padding:10px 16px;border-radius:99px;font-weight:700}.skip:focus{left:12px}\n:focus-visible{outline:2px solid var(--gold);outline-offset:3px}\n
+/* intro: "Call the crowd" */
+.ni #intro{display:none}html:not(.ni) body{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:300;color:var(--ink);overflow:hidden;transition:opacity .65s ease,transform .65s ease,filter .65s ease;
+background:radial-gradient(420px circle at var(--x,50%) var(--y,32%),rgba(233,201,143,.17),transparent 62%),radial-gradient(900px 520px at 50% -10%,rgba(155,63,209,.3),transparent 62%),radial-gradient(800px 500px at 50% 115%,rgba(217,38,79,.2),transparent 60%),#080511}
+#intro.out{opacity:0;transform:scale(1.06);filter:blur(6px);pointer-events:none}
+#icv{position:absolute;left:0;bottom:0;width:100%;height:62%;z-index:1}
+#intro .ib{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(7vh + env(safe-area-inset-top,0px)) 22px 0}
+#ilogo{width:84px;height:84px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 0 18px rgba(233,201,143,.55))}
+#intro .ik{font:700 .78rem var(--sans);letter-spacing:.22em;color:var(--gold);margin:0 0 14px;text-transform:uppercase}
+#ih{font:800 clamp(2rem,6.4vw,4.2rem)/1.04 var(--serif);margin:0 0 12px;max-width:16ch;text-wrap:balance}
+#is{min-height:3.2em;color:var(--mut);margin:0 0 22px;max-width:34ch}
+#im{position:relative;width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;color:#1a0a25;display:grid;place-items:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+background:radial-gradient(circle at 35% 30%,#f6e3bd,#e9c98f 55%,#b98a3e);transition:transform .15s;
+box-shadow:0 0 0 calc(6px + var(--p,0)*16px) rgba(233,201,143,.16),0 0 calc(28px + var(--p,0)*80px) rgba(217,38,79,calc(.25 + var(--p,0)*.55))}
+#im::before{content:'';position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p,0)*360deg),rgba(233,201,143,.14) 0);-webkit-mask:radial-gradient(circle,transparent 61%,#000 63%);mask:radial-gradient(circle,transparent 61%,#000 63%)}
+#im.on{transform:scale(.93)}#im:not(.on)::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ipulse 2s ease-out infinite}
+@keyframes ipulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+#im svg{width:42px;height:42px;pointer-events:none}
+#im.shake{animation:ishake .4s}@keyframes ishake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#icn{margin-top:18px;font:700 .85rem var(--sans);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+#ien{margin-top:20px;border:0;cursor:pointer;font:800 1rem var(--sans);padding:14px 30px;border-radius:99px;color:#1a0a25;background:linear-gradient(135deg,#f6e3bd,#e9c98f);box-shadow:0 14px 40px -10px rgba(233,201,143,.6);animation:iin .6s both}
+#ien[hidden]{display:none}@keyframes iin{from{opacity:0;transform:translateY(12px)}}
+#isk,#iso{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));z-index:3;border:1px solid rgba(233,201,143,.4);background:rgba(8,5,17,.5);color:var(--gold);font:700 .85rem var(--sans);padding:8px 16px;border-radius:99px;cursor:pointer}
+#isk{right:16px}#iso{left:16px}
+#isk:hover,#iso:hover{background:rgba(233,201,143,.14)}
+</style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-modal="true" aria-label="Welcome to WIWA">
+<canvas id="icv" aria-hidden="true"></canvas>
+<button id="iso" type="button" aria-pressed="false">Sound off</button><button id="isk" type="button">Skip intro</button>
+<div class="ib"><img id="ilogo" src="/logo.png" alt="" hidden onload="this.hidden=false" onerror="this.remove()">
+<p class="ik">WIWA · SRMCEM</p><h2 id="ih">Is anyone out there?</h2>
+<p id="is" aria-live="polite">Press and hold the mic, then let go to hear the crowd.</p>
+<button id="im" type="button" aria-label="Press and hold to speak, release to hear the crowd. You can also hold the space bar."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></button>
+<div id="icn" aria-hidden="true">0 voices</div><button id="ien" type="button" hidden>Enter the show →</button></div></div>
+
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
-<a class="logo" href="#home" aria-label="WIWA home"><img src="/logo.png" width="46" height="46" alt="WIWA SRMCEM logo">WIWA</a>
+<a class="logo" href="#home" aria-label="WIWA home"><i>🎙</i>WIWA</a>
 <button class="burger" aria-expanded="false" aria-controls="lk">Menu</button>
 <div class="links" id="lk">
 <a href="#home">Home</a><a href="#about">About WIWA</a><a href="#what">What We Do</a><a href="#team">Our Team</a><a href="#alumni">Alumni</a><a href="#events">Events</a><a href="#memories">Core Memories</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact Us</a><a class="cta" href="#join">Join WIWA</a>
@@ -221,7 +249,6 @@ nav a.act{color:var(--gold)}
 <section id="home"><div class="glow"></div>
 <div class="wrap hero">
 <div>
-<img class="wm" src="/wordmark.png" width="758" height="184" alt="WIWA – The Compering Cell" fetchpriority="high">
 <h1><span>WE INTERACT</span><span>WITH AUDIENCE</span></h1>
 <p class="tagline">Where Voices Find Confidence and Every Stage Becomes an Opportunity.</p>
 <p class="d">From hosting grand college events to developing confident speakers, WIWA empowers students to express, connect and command the stage.</p>
@@ -264,13 +291,13 @@ nav a.act{color:var(--gold)}
 <div class="ctas" style="justify-content:center;margin-top:34px"><a class="btn pri" href="/team">View full team</a></div>
 <div class="sub2">More of the team</div>
 <div class="cats">
-<a class="cat" href="/team/coordinators"><b>Coordinators</b>Meet the coordinators who keep WIWA running. <span class="go">View all →</span></a>
-<a class="cat" href="/team/members"><b>Club members</b>Search every active member of the club. <span class="go">Open list →</span></a>
-<a class="cat" href="/team/former"><b>Former leaders</b>The past heads and office bearers who built the legacy. <span class="go">View all →</span></a>
+<div class="cat"><b>Heads and coordinators</b>Added from the dashboard once details are supplied.</div>
+<div class="cat"><b>Club members</b>Searchable grid of active members. Placeholder until the list is uploaded.</div>
+<div class="cat"><b>Veterans and former office bearers</b>Archived, never deleted, so the legacy stays.</div>
 </div></div></section>
 
 <section id="alumni" style="background:var(--navy)"><div class="wrap">
-<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them.</p></div>
+<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them. Names, photos, companies and roles are labelled placeholders until the real details are added from the dashboard.</p></div>
 <div class="chips" id="achips"><button class="chip" aria-pressed="true" data-c="All">All</button><button class="chip" aria-pressed="false" data-c="Placed senior">Placed seniors</button><button class="chip" aria-pressed="false" data-c="Alumni">Alumni</button></div>
 <div class="team" id="alum"></div></div></section>
 
@@ -278,17 +305,18 @@ nav a.act{color:var(--gold)}
 <div class="head rv"><span class="tag">Events</span><h2>On stage, past and next</h2></div>
 <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="up">Upcoming</button><button class="tab" role="tab" aria-selected="false" data-t="past">Past</button></div>
 <div class="ev" id="evc"><div class="pic" style="background:linear-gradient(135deg,#1a1050,#7c3aed)"></div><div class="b"><h3 id="evt">No upcoming event yet</h3><div class="meta"><span>Date and time: to be added</span><span>Venue: to be added</span></div><p id="evd">When the admin publishes an event, its poster, venue and registration link appear here with its own detail page.</p></div></div>
+<p class="note">Events are stored with categories, so competitions such as a future Youth Parliament can be added later without rebuilding anything.</p>
 </div></section>
 
 <section id="memories"><div class="wrap">
-<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2></div>
+<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2><p class="sub">Photos and videos with captions and dates. These tiles are labelled placeholders until real media is uploaded.</p></div>
 <div class="chips" id="chips"></div>
 <div class="mas" id="mas"></div></div>
 <dialog id="lb" aria-label="Memory preview"><div class="pic" id="lbp"></div><div class="cap"><h3 id="lbt"></h3><p id="lbd" style="color:var(--mut);margin:6px 0 0"></p></div><button class="btn" id="lbx" aria-label="Close preview">Close</button></dialog>
 </section>
 
 <section id="hall"><div class="wrap">
-<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2></div>
+<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2><p class="sub" style="margin-inline:auto">Winners are shown by year. Names are announced here once supplied.</p></div>
 <div class="yt" id="yt"></div><div class="hof" id="hof"></div></div></section>
 
 <section id="join" class="" ><div class="wrap jg">
@@ -324,7 +352,7 @@ nav a.act{color:var(--gold)}
 <div><b>WIWA – We Interact With Audience</b>Shri Ramswaroop Memorial College of Engineering and Management, Lucknow</div>
 <div><b>Official email</b>To be added from the dashboard</div>
 <div><b>Location</b><a href="#contact" id="map" style="color:var(--pur);font-weight:600">Google Maps link: to be added</a></div></div>
-<div class="soc"><a href="#contact">Instagram<small>link to be added</small></a></div></div>
+<div class="soc"><a href="#contact">Instagram<small>link to be added</small></a><a href="#contact">LinkedIn<small>link to be added</small></a><a href="#contact">Other<small>if available</small></a></div></div>
 <div>
 <form class="fm" id="cf" novalidate>
 <div><label for="cn">Full name</label><input id="cn" autocomplete="name" required><div class="err"></div></div>
@@ -338,7 +366,7 @@ nav a.act{color:var(--gold)}
 </div></section>
 </main>
 
-<footer><div class="wrap"><div><div class="fbrand"><img class="fl" src="/logo.png" width="54" height="54" alt="WIWA SRMCEM logo"><img class="fw" src="/wordmark.png" width="758" height="184" alt="WIWA – The Compering Cell" loading="lazy"></div>We Interact With Audience · SRMCEM, Lucknow</div>
+<footer><div class="wrap"><div><b style="color:#fff;font-family:var(--serif);font-size:1.2rem">WIWA</b><br>We Interact With Audience · SRMCEM, Lucknow</div>
 <div><a href="#about">About</a><a href="#team">Team</a><a href="#events">Events</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact</a></div></div></footer>
 
 <script>
@@ -447,6 +475,60 @@ hero.addEventListener('pointerleave',()=>g.style.opacity=0);
 if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.pc,.svc,.tn').forEach(el=>{el.classList.add('tilt');
 el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(700px) rotateY('+px*6+'deg) rotateX('+-py*6+'deg) translateY(-4px)'});
 el.addEventListener('pointerleave',()=>el.style.transform='')})}
+})();
+</script>
+<script>
+(function(){const R=document.documentElement,I=document.getElementById('intro');if(!I)return;
+if(R.classList.contains('ni')){I.remove();return}
+const $=s=>I.querySelector(s),cv=$('#icv'),mic=$('#im'),head=$('#ih'),sub=$('#is'),cnt=$('#icn'),go=$('#ien'),sk=$('#isk'),so=$('#iso');
+const ctx=cv.getContext&&cv.getContext('2d');
+if(!ctx){I.remove();R.classList.add('ni');return}
+let raf=0,done=false,holding=false,t0=0,ch=0,won=false,snd=false,ac=null,W=0,H=0,P=[],S=[],last=performance.now(),shown=-1;
+const BASE=[42,23,64],HOT=[[233,201,143],[242,167,184],[217,38,79]];
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+function say(t){sub.textContent=t}
+function finish(){if(done)return;done=true;cancelAnimationFrame(raf);try{sessionStorage.setItem('wiwa-intro','1')}catch(e){}
+I.classList.add('out');setTimeout(()=>{I.remove();R.classList.add('ni');scrollTo(0,0)},680)}
+function layout(){const D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);
+P=[];const rows=4,ch0=Math.min(H*.85,270),gap=Math.max(36,Math.min(56,W/15));
+for(let r=0;r<rows;r++){const s=.58+r*.2,y=H-ch0+(r+.55)*(ch0/(rows+.3)),sp=gap*s*1.25;
+for(let x=(r%2?sp/2:0)-sp*.3;x<W+sp;x+=sp)P.push({x:x+(Math.random()-.5)*sp*.3,y,s,lit:0,arm:0,ph:Math.random()*6.28,c:HOT[(Math.random()*3)|0],at:0,tg:0,pend:false})}}
+function wave(I){const now=performance.now(),ox=W/2,oy=H;P.forEach(p=>{p.at=now+Math.hypot(p.x-ox,(p.y-oy)*1.6)*1.1;p.tg=Math.min(1,I*(.55+Math.random()*.6));p.pend=true})}
+function spark(p){for(let i=0;i<2;i++)S.length<140&&S.push({x:p.x,y:p.y-14*p.s,vx:(Math.random()-.5)*.06,vy:-.05-Math.random()*.08,l:1,c:p.c})}
+function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min(50,now-last);last=now;
+if(holding){ch=Math.min(1,(now-t0)/1700);mic.style.setProperty('--p',ch);say(ch<.3?'Speak up…':ch<.7?'Keep going…':ch<1?'Almost there…':'Now let go!')}
+ctx.clearRect(0,0,W,H);let n=0;
+for(const p of P){if(p.pend&&now>=p.at){p.lit=Math.max(p.lit,p.tg);p.pend=false;if(p.tg>.45)spark(p)}
+p.lit=Math.max(0,p.lit-dt*(won?.00006:.00014));p.arm+=((p.lit>.3?1:0)-p.arm)*.12;if(p.lit>.5)n++;
+const L=p.lit,s=p.s,b=Math.sin(now/700+p.ph)*1.3*s*(1+L*2.2),col=mix(BASE,p.c,L);
+if(L>.05){ctx.fillStyle='rgba('+p.c.join(',')+','+L*.22+')';ctx.beginPath();ctx.arc(p.x,p.y+b+8*s,24*s,0,6.283);ctx.fill()}
+ctx.fillStyle=col;ctx.strokeStyle=col;
+if(p.arm>.02){ctx.lineWidth=3.6*s;ctx.lineCap='round';ctx.beginPath();for(const d of[-1,1]){ctx.moveTo(p.x+d*13*s,p.y+b+20*s);ctx.lineTo(p.x+d*(16+5*p.arm)*s,p.y+b+20*s-30*s*p.arm)}ctx.stroke()}
+ctx.beginPath();ctx.ellipse(p.x,p.y+b+34*s,17*s,22*s,0,Math.PI,6.283);ctx.closePath();ctx.fill();
+ctx.beginPath();ctx.arc(p.x,p.y+b+5*s,8.5*s,0,6.283);ctx.fill()}
+for(let i=S.length-1;i>=0;i--){const q=S[i];q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt*.0009;if(q.l<=0){S.splice(i,1);continue}
+ctx.fillStyle='rgba('+q.c.join(',')+','+q.l+')';ctx.beginPath();ctx.arc(q.x,q.y,1.8,0,6.283);ctx.fill()}
+if(n!==shown){shown=n;cnt.textContent=n+(n===1?' voice':' voices')}}
+function applause(I){if(!snd||!ac)return;const sr=ac.sampleRate,dur=1.3+I*2.2,N=(sr*dur)|0,buf=ac.createBuffer(1,N,sr),d=buf.getChannelData(0),env=new Float32Array(N);
+const K=50+(I*220|0);for(let k=0;k<K;k++){const s=(Math.random()*dur*.8*sr)|0;for(let j=0;j<700&&s+j<N;j++)env[s+j]+=Math.exp(-j/110)}
+for(let i=0;i<N;i++){const t=i/N;d[i]=(Math.random()*2-1)*Math.min(1,env[i])*Math.min(1,t*14)*(1-t)}
+const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=2300;f.Q.value=.5;g.gain.value=.5*(.35+I);
+src.buffer=buf;src.connect(f);f.connect(g);g.connect(ac.destination);src.start()}
+function down(e){if(done||holding)return;e&&e.preventDefault();holding=true;t0=performance.now();ch=0;mic.classList.add('on')}
+function up(){if(!holding)return;holding=false;mic.classList.remove('on');mic.style.setProperty('--p',0);
+if(ch<.12){say('They can’t hear a tap. Hold the mic a little longer.');mic.classList.remove('shake');void mic.offsetWidth;mic.classList.add('shake');return}
+wave(ch);applause(ch);
+if(ch>=.6){won=true;say('Listen to that.');setTimeout(()=>{head.textContent='That’s the sound of WIWA.';say('We interact with audience.');go.hidden=false;go.focus({preventScroll:true})},1300)}
+else say('They heard you. Louder?')}
+mic.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+mic.addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(!e.repeat)down()}});
+mic.addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();up()}});
+mic.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(e.key==='Escape')finish()});
+I.addEventListener('pointermove',e=>{I.style.setProperty('--x',e.clientX+'px');I.style.setProperty('--y',e.clientY+'px')});
+go.onclick=finish;sk.onclick=finish;
+so.onclick=()=>{snd=!snd;so.textContent=snd?'Sound on':'Sound off';so.setAttribute('aria-pressed',snd);if(snd){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){snd=false;so.textContent='Sound off'}}};
+addEventListener('resize',layout);layout();raf=requestAnimationFrame(frame);mic.focus({preventScroll:true});
 })();
 </script>
 </body>
