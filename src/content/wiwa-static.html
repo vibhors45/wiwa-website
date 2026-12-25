@@ -206,8 +206,8 @@ nav a.act{color:var(--gold)}
 #intro{position:fixed;inset:0;z-index:300;color:var(--ink);overflow:hidden;background:#05030c;transform-origin:50% 56%;transition:opacity .9s ease,transform .9s cubic-bezier(.6,0,.9,.4),filter .9s ease}
 #intro.out{opacity:0;transform:scale(1.9);filter:blur(5px);pointer-events:none}
 #icv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-#intro .top{position:absolute;z-index:2;left:0;right:0;top:calc(54px + env(safe-area-inset-top,0px));text-align:center;padding:0 20px;pointer-events:none}
-#ilogo{height:46px;width:auto;max-width:150px;object-fit:contain;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 14px rgba(233,201,143,.6))}
+#intro .top{position:absolute;z-index:2;left:0;right:0;top:calc(48px + env(safe-area-inset-top,0px));text-align:center;padding:0 20px;pointer-events:none}
+#ilogo{width:46px;height:46px;border-radius:50%;object-fit:cover;margin:0 auto 6px;display:block;background:#fff;border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(233,201,143,.18),0 0 26px rgba(233,201,143,.55)}
 #intro .ik{font:700 .72rem var(--sans);letter-spacing:.26em;color:var(--gold);margin:0 0 6px;text-transform:uppercase}
 #ih{font:800 clamp(1.5rem,5vw,2.7rem)/1.06 var(--serif);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.8);text-wrap:balance}
 #intro .bot{position:absolute;z-index:2;left:0;right:0;bottom:calc(10.5vh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px}
@@ -224,6 +224,15 @@ background:linear-gradient(135deg,#f8e8c6,#e9c98f 55%,#c9964a);box-shadow:0 0 0 
 #ien[hidden]{display:none}@keyframes iin{from{opacity:0;transform:translateY(12px)}}
 #isk,#iso{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));z-index:3;border:1px solid rgba(233,201,143,.4);background:rgba(8,5,17,.55);color:var(--gold);font:700 .82rem var(--sans);padding:8px 15px;border-radius:99px;cursor:pointer}
 #isk{right:14px}#iso{left:14px}#isk:hover,#iso:hover{background:rgba(233,201,143,.16)}
+
+/* brand */
+.logo .lm{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(233,201,143,.16),0 0 22px rgba(233,201,143,.35);background:#fff;object-fit:cover;flex:0 0 auto}
+.logo .wm{height:26px;width:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.3))}
+.hero-wm{display:block;width:min(300px,72vw);height:auto;margin:0 0 22px;filter:drop-shadow(0 0 18px rgba(255,255,255,.25))}
+.fbrand{display:flex;align-items:center;gap:14px;text-decoration:none;margin-bottom:12px}
+.fbrand .lm{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(233,201,143,.14),0 0 22px rgba(233,201,143,.3);background:#fff;object-fit:cover}
+.fbrand img:last-child{height:42px;width:auto}
+@media(max-width:560px){.logo .wm{height:22px}}
 </style>
 </head>
 <body>
@@ -238,7 +247,7 @@ background:linear-gradient(135deg,#f8e8c6,#e9c98f 55%,#c9964a);box-shadow:0 0 0 
 
 <a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
-<a class="logo" href="#home" aria-label="WIWA home"><i>🎙</i>WIWA</a>
+<a class="logo" href="#home" aria-label="WIWA home"><img class="lm" src="/logo.png" alt="" width="44" height="44"><img class="wm" src="/wordmark-letters.png" alt="WIWA" width="96" height="26"></a>
 <button class="burger" aria-expanded="false" aria-controls="lk">Menu</button>
 <div class="links" id="lk">
 <a href="#home">Home</a><a href="#about">About WIWA</a><a href="#what">What We Do</a><a href="#team">Our Team</a><a href="#alumni">Alumni</a><a href="#events">Events</a><a href="#memories">Core Memories</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact Us</a><a class="cta" href="#join">Join WIWA</a>
@@ -248,6 +257,7 @@ background:linear-gradient(135deg,#f8e8c6,#e9c98f 55%,#c9964a);box-shadow:0 0 0 
 <section id="home"><div class="glow"></div>
 <div class="wrap hero">
 <div>
+<img class="hero-wm" src="/wordmark.png" alt="WIWA – The Compering Cell" width="300" height="83">
 <h1><span>WE INTERACT</span><span>WITH AUDIENCE</span></h1>
 <p class="tagline">Where Voices Find Confidence and Every Stage Becomes an Opportunity.</p>
 <p class="d">From hosting grand college events to developing confident speakers, WIWA empowers students to express, connect and command the stage.</p>
@@ -365,7 +375,7 @@ background:linear-gradient(135deg,#f8e8c6,#e9c98f 55%,#c9964a);box-shadow:0 0 0 
 </div></section>
 </main>
 
-<footer><div class="wrap"><div><b style="color:#fff;font-family:var(--serif);font-size:1.2rem">WIWA</b><br>We Interact With Audience · SRMCEM, Lucknow</div>
+<footer><div class="wrap"><div><a class="fbrand" href="#home" aria-label="WIWA home"><img class="lm" src="/logo.png" alt="" width="52" height="52"><img src="/wordmark.png" alt="WIWA – The Compering Cell" width="150" height="42"></a>We Interact With Audience · SRMCEM, Lucknow</div>
 <div><a href="#about">About</a><a href="#team">Team</a><a href="#events">Events</a><a href="#hall">Hall of Fame</a><a href="#contact">Contact</a></div></div></footer>
 
 <script>
@@ -484,12 +494,13 @@ const ctx=cv.getContext&&cv.getContext('2d');
 if(!ctx){I.remove();R.classList.add('ni');return}
 const TAU=6.2832,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lp=(a,b,t)=>a+(b-a)*t,rg=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')',mx=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
 const COLS=[[155,63,209],[217,38,79],[233,201,143],[196,80,200],[242,167,184]],GOLD=[233,201,143],DARK=[10,6,20],LET='WIWA';
+const wmImg=typeof Image!=='undefined'?new Image():null;if(wmImg)wmImg.src='/wordmark-letters.png';let wmA=0;
 let raf=0,done=false,holding=false,won=false,snd=false,ac=null,W=0,H=0,u=1,G={},P=[],S=[],CF=[],HZ=[],t0=0,ch=0,start=performance.now(),last=start,shown=-1,px=.5,energy=0,anchor=null,led=[0,0,0,0],flash=0;
 function say(t){sub.textContent=t}
 function finish(){if(done)return;done=true;cancelAnimationFrame(raf);try{sessionStorage.setItem('wiwa-intro','1')}catch(e){}
 I.classList.add('out');setTimeout(()=>{I.remove();R.classList.add('ni');scrollTo(0,0)},900)}
 function layout(){const D=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);
-u=cl(H/800,.7,1.35);const m=W<640,tr=cl(H*.22,150,210),ly0=tr+H*.05,ly1=ly0+Math.min(H*.15,125*u);
+u=cl(H/800,.7,1.35);const m=W<640,tr=cl(H*.25,175,235),ly0=tr+H*.05,ly1=ly0+Math.min(H*.15,125*u);
 G={m,cx:W/2,tr,lx0:W*(m?.1:.29),lx1:W*(m?.9:.71),ly0,ly1,y0:ly1+H*.035,y1:H*.79,bx0:W*(m?.06:.22),bx1:W*(m?.94:.78)};
 P=[];[[H*.925,.8*u],[H*1.01,1.18*u]].forEach(([y,s],r)=>{const sp=62*s;for(let x=(r?sp/2:0)-sp;x<W+sp;x+=sp)P.push({x:x+(Math.random()-.5)*sp*.35,y,s,lit:0,arm:0,ph:Math.random()*6.28,c:COLS[(Math.random()*5)|0],at:0,tg:0,pend:false,ph2:Math.random()<.4})});
 HZ=Array.from({length:34},()=>({x:Math.random()*W,y:G.ly0+Math.random()*(G.y1-G.ly0),r:(24+Math.random()*60)*u,vx:(Math.random()-.5)*.012,vy:-.004-Math.random()*.01,a:.025+Math.random()*.04}))}
@@ -512,9 +523,10 @@ ctx.fillStyle='#07040f';ctx.fillRect(x0,y0,w,h);
 ctx.strokeStyle=rg(lp(0,1,energy)>.5?COLS[1]:COLS[0],.5+.4*energy);ctx.lineWidth=2*u;ctx.strokeRect(x0,y0,w,h);
 ctx.fillStyle='rgba(255,255,255,.035)';for(let y=y0+3;y<y1;y+=4)ctx.fillRect(x0,y,w,1);
 const fs=h*.74;ctx.font='800 '+fs+'px Fraunces,Georgia,serif';ctx.textAlign='center';ctx.textBaseline='middle';
-for(let i=0;i<4;i++){const L=led[i],x=x0+(i+.5)*w/4,y=(y0+y1)/2-h*.04;
+ctx.globalAlpha=1-wmA;for(let i=0;i<4;i++){const L=led[i],x=x0+(i+.5)*w/4,y=(y0+y1)/2-h*.04;
 if(L>.02){ctx.shadowColor=rg(GOLD,.9*L);ctx.shadowBlur=26*u*L}
 ctx.fillStyle=mx([40,24,58],[250,230,186],cl(L,0,1));ctx.fillText(LET[i],x,y);ctx.shadowBlur=0}
+ctx.globalAlpha=1;if(wmA>.01&&wmImg){const ih=h*.6,iw=Math.min(w*.88,ih*wmImg.naturalWidth/wmImg.naturalHeight),hh=iw*wmImg.naturalHeight/wmImg.naturalWidth;ctx.globalAlpha=wmA;ctx.drawImage(wmImg,G.cx-iw/2,(y0+y1)/2-hh/2-h*.06,iw,hh);ctx.globalAlpha=1}
 if(won){ctx.font='700 '+(h*.1)+'px Figtree,Arial,sans-serif';ctx.fillStyle=rg(GOLD,.85);ctx.fillText('WE INTERACT WITH AUDIENCE',G.cx,y1-h*.1)}}
 function floor(now){const {y0,y1,bx0,bx1}=G,g=ctx.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#150b24');g.addColorStop(1,'#2d1440');
 ctx.fillStyle='#0b0616';ctx.fillRect(0,y0-4,W,H);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(bx0,y0);ctx.lineTo(bx1,y0);ctx.lineTo(W*1.1,y1);ctx.lineTo(-W*.1,y1);ctx.closePath();ctx.fill();
@@ -554,6 +566,7 @@ return n}
 function frame(now){raf=requestAnimationFrame(frame);const el=now-start,dt=Math.min(50,now-last);last=now;
 if(holding){ch=Math.min(1,(now-t0)/1700);mic.style.setProperty('--p',ch);say2()}
 const tg=holding?ch*.6:(won?1:0);energy+=(tg-energy)*(tg>energy?.1:.012);flash=Math.max(0,flash-dt*.0016);
+wmA+=(((won&&wmImg&&wmImg.complete&&wmImg.naturalWidth)?1:0)-wmA)*.04;
 for(let i=0;i<4;i++){const t=holding?(ch>=(i+1)*.24?1:0):(won?1:0);led[i]+=(t-led[i])*(t>led[i]?.14:.035)}
 ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#04020a');bg.addColorStop(.5,'#0d0618');bg.addColorStop(1,'#0a0512');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#120a1f';ctx.fillRect(0,G.tr-6*u,W,G.y0-G.tr+6*u);

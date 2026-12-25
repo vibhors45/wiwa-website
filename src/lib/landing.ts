@@ -98,16 +98,16 @@ function seoHead(settings: Record<string, string>) {
     parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Shri Ramswaroop Memorial College of Engineering and Management' },
     address: { '@type': 'PostalAddress', addressLocality: 'Lucknow', addressCountry: 'IN' },
   };
-  if (base) org.url = base;
+  if (base) { org.url = base; org.logo = base + '/logo.png'; org.image = base + '/og.png'; }
   if (same.length) org.sameAs = same;
   if (settings.contact_email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(settings.contact_email)) org.email = settings.contact_email;
   return [
     '<meta name="theme-color" content="#080511">',
-    '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%99%3C/text%3E%3C/svg%3E">',
+    '<link rel="icon" type="image/png" href="/icon-64.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     base ? `<link rel="canonical" href="${esc(base)}/">` : '',
-    '<meta property="og:type" content="website">', '<meta property="og:site_name" content="WIWA">',
+    base ? `<meta property="og:image" content="${esc(base)}/og.png">` : '', base ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : '', base ? `<meta name="twitter:image" content="${esc(base)}/og.png">` : '', '<meta property="og:type" content="website">', '<meta property="og:site_name" content="WIWA">',
     `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`,
-    base ? `<meta property="og:url" content="${esc(base)}/">` : '', '<meta name="twitter:card" content="summary">',
+    base ? `<meta property="og:url" content="${esc(base)}/">` : '', '<meta name="twitter:card" content="summary_large_image">',
     `<script type="application/ld+json">${JSON.stringify(org).replace(/</g, '\\u003c')}</script>`,
   ].join('\n');
 }

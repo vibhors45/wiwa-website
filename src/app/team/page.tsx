@@ -26,7 +26,7 @@ export default async function Team() {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" />
     <div className="tp">
-      <header className="tp-bar"><a className="tp-logo" href="/" aria-label="WIWA home">🎙 WIWA</a><a className="tp-back" href="/">← Back to home</a></header>
+      <header className="tp-bar"><a className="tp-logo" href="/" aria-label="WIWA home"><img className="tp-lm" src="/logo.png" alt="" width="46" height="46" /><img className="tp-wm" src="/wordmark-letters.png" alt="WIWA" width="100" height="27" /></a><a className="tp-back" href="/">← Back to home</a></header>
       <main>
         <section className="tp-hero"><span className="tp-tag">Our Team</span><h1>The people behind WIWA</h1>
           <p className="tp-sub">Meet the individuals who lead, manage and strengthen our community.</p></section>
@@ -44,6 +44,6 @@ export default async function Team() {
           <p className="tp-more"><a href="/#alumni">Placed seniors &amp; alumni →</a></p></section>}
         {!team.length && <p className="tp-empty">No team members published yet.</p>}
       </main>
-      <footer className="tp-foot">WIWA – We Interact With Audience · SRMCEM, Lucknow</footer>
+      <footer className="tp-foot"><a href="/" className="tp-fb" aria-label="WIWA home"><img className="tp-lm" src="/logo.png" alt="" width="52" height="52" /><img src="/wordmark.png" alt="WIWA – The Compering Cell" width="150" height="42" /></a><div>WIWA – We Interact With Audience · SRMCEM, Lucknow</div></footer>
     </div></>;
 }
