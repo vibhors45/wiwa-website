@@ -3,7 +3,6 @@ import { Fragment } from 'react';
 import { supabaseServer } from '@/lib/supabase/server';
 import { rank } from '@/lib/landing';
 
-export const revalidate = 60;
 export const metadata = {
   title: 'Our Team | WIWA – We Interact With Audience',
   description: 'Meet the team of WIWA, the anchoring and public-speaking club of SRMCEM, Lucknow.',
@@ -16,10 +15,19 @@ const PALETTE: [string, string][] = [['#9b3fd1', '#d9264f'], ['#6e0b24', '#d98a4
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const safeUrl = (u: string | null) => (u && /^https?:\/\//i.test(u.trim()) ? u.trim() : null);
 
-export default async function Team() {
+const SHOW: Record<string, { label: string; cats: string[] }> = {
+  all: { label: 'Everyone', cats: TEAM_CATS },
+  heads: { label: 'Heads & coordinators', cats: ['leadership', 'head', 'coordinator'] },
+  members: { label: 'Members', cats: ['member'] },
+  veterans: { label: 'Veterans', cats: ['veteran'] },
+};
+
+export default async function Team(props: { searchParams: Promise<{ show?: string }> }) {
+  const q = await props.searchParams;
+  const show = q.show && SHOW[q.show] ? q.show : 'all';
   const sb = await supabaseServer();
   const { data } = await sb.from('people').select('id,name,designation,category,batch,department,academic_year,photo_path,linkedin_url').eq('status', 'active').order('display_order').order('name');
-  const team = ((data ?? []) as P[]).filter((p) => TEAM_CATS.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
+  const team = ((data ?? []) as P[]).filter((p) => SHOW[show].cats.includes(p.category)).sort((a, b) => rank(a.designation) - rank(b.designation));
   const top = team.filter((p) => rank(p.designation) <= 1).length; // Secretary and Joint Secretary get their own row
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL + '/storage/v1/object/public/media/';
   return <>
@@ -30,6 +38,7 @@ export default async function Team() {
       <main>
         <section className="tp-hero"><span className="tp-tag">Our Team</span><h1>The people behind WIWA</h1>
           <p className="tp-sub">Meet the individuals who lead, manage and strengthen our community.</p></section>
+        <nav className="tp-chips" aria-label="Filter team">{Object.entries(SHOW).map(([k, v]) => <a key={k} href={k === 'all' ? '/team' : '/team?show=' + k} aria-current={k === show ? 'page' : undefined} className={k === show ? 'on' : ''}>{v.label}</a>)}</nav>
         {team.length > 0 && <section className="tp-sec" aria-label="Team members">
           <div className="tp-grid">{team.map((p, i) => {
             const [c1, c2] = PALETTE[i % PALETTE.length];
@@ -42,7 +51,7 @@ export default async function Team() {
               {top > 0 && top < team.length && i === top - 1 && <div className="tp-brk" />}</Fragment>;
           })}</div>
           <p className="tp-more"><a href="/#alumni">Placed seniors &amp; alumni →</a></p></section>}
-        {!team.length && <p className="tp-empty">No team members published yet.</p>}
+        {!team.length && <p className="tp-empty">No one to show here yet.</p>}
       </main>
       <footer className="tp-foot"><a href="/" className="tp-fb" aria-label="WIWA home"><img className="tp-lm" src="/logo.png" alt="" width="52" height="52" /><img src="/wordmark.png" alt="WIWA – The Compering Cell" width="150" height="42" /></a><div>WIWA – We Interact With Audience · SRMCEM, Lucknow</div></footer>
     </div></>;
