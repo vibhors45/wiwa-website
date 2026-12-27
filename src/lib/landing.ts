@@ -6,10 +6,7 @@ export type Person = {
   company: string | null; photo_path: string | null; linkedin_url: string | null;
 };
 
-const PALETTE: [string, string][] = [
-  ['#9b3fd1', '#d9264f'], ['#6e0b24', '#d98a4a'], ['#b4163a', '#9b3fd1'],
-  ['#1f6f78', '#6b2a8f'], ['#7a2a8f', '#c2415f'], ['#a3173a', '#d98a4a'],
-];
+const PALETTE: [string, string][] = [['#c9381f', '#c9381f'], ['#1f3a5f', '#1f3a5f'], ['#7a2f1f', '#7a2f1f'], ['#4e5b3a', '#4e5b3a'], ['#4a3a32', '#4a3a32'], ['#8a5a2b', '#8a5a2b']];
 const TEAM_CATS = ['leadership', 'head']; // the landing page shows office bearers and heads; /team lists everyone
 // Hierarchy on the landing page: Secretary, Joint Secretary, Cell Management, Finance, Social Media.
 export function rank(d: string | null) {
@@ -102,7 +99,7 @@ function seoHead(settings: Record<string, string>) {
   if (same.length) org.sameAs = same;
   if (settings.contact_email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(settings.contact_email)) org.email = settings.contact_email;
   return [
-    '<meta name="theme-color" content="#080511">',
+    '<meta name="theme-color" content="#130c0e">',
     '<link rel="icon" type="image/png" href="/icon-64.png">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     base ? `<link rel="canonical" href="${esc(base)}/">` : '',
     base ? `<meta property="og:image" content="${esc(base)}/og.png">` : '', base ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : '', base ? `<meta name="twitter:image" content="${esc(base)}/og.png">` : '', '<meta property="og:type" content="website">', '<meta property="og:site_name" content="WIWA">',
