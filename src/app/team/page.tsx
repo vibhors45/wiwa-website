@@ -11,7 +11,7 @@ export const metadata = {
 
 type P = { id: string; name: string; designation: string | null; category: string; batch: string | null; department: string | null; academic_year: string | null; photo_path: string | null; linkedin_url: string | null };
 const TEAM_CATS = ['leadership', 'head', 'coordinator', 'member', 'veteran']; // current team; placed seniors and alumni have their own section
-const PALETTE: [string, string][] = [['#c9381f', '#c9381f'], ['#1f3a5f', '#1f3a5f'], ['#7a2f1f', '#7a2f1f'], ['#4e5b3a', '#4e5b3a'], ['#4a3a32', '#4a3a32'], ['#8a5a2b', '#8a5a2b']];
+const PALETTE: [string, string][] = [['#a63a6b', '#d9264f'], ['#6e0b24', '#d98a4a'], ['#b4163a', '#a63a6b'], ['#1f6f78', '#7a2a4f'], ['#8a2a55', '#c2415f'], ['#a3173a', '#d98a4a']];
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const safeUrl = (u: string | null) => (u && /^https?:\/\//i.test(u.trim()) ? u.trim() : null);
 
@@ -32,7 +32,7 @@ export default async function Team(props: { searchParams: Promise<{ show?: strin
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL + '/storage/v1/object/public/media/';
   return <>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Hanken+Grotesk:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;500;600;700&display=swap" />
     <div className="tp">
       <header className="tp-bar"><a className="tp-logo" href="/" aria-label="WIWA home"><img className="tp-lm" src="/logo.png" alt="" width="46" height="46" /><img className="tp-wm" src="/wordmark-letters.png" alt="WIWA" width="100" height="27" /></a><a className="tp-back" href="/">← Back to home</a></header>
       <main>
