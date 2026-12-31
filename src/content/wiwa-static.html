@@ -282,6 +282,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 .strip{background:var(--navy);border-top:1px solid rgba(233,201,143,.18);border-bottom:1px solid rgba(233,201,143,.18);padding:15px 0;overflow:hidden}
 .strip .wrap{display:flex;gap:8px 26px;flex-wrap:wrap;justify-content:center;font:500 .74rem 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
 .strip span+span::before{content:"\25C6";margin-right:26px;color:var(--crim);font-size:.6rem;vertical-align:middle}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -337,13 +338,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 <div class="head rv"><span class="tag">What We Do</span><h2>Nine skills. One stage.</h2></div>
 <div class="grid3" id="svc"></div></div></section>
 
-<section id="journey"><div class="wrap">
-<div class="head rv"><span class="tag">Our Journey</span><h2>The WIWA legacy</h2><p class="sub">Every milestone, event and achievement will appear here once your team adds it from the admin dashboard. Nothing below is real history yet.</p></div>
-<div class="tl">
-<div class="tn rv"><small>Year to be added</small><h3>Milestone placeholder</h3><p>Admin adds the year, title and description, such as a founding moment or a major event hosted.</p></div>
-<div class="tn rv"><small>Year to be added</small><h3>Milestone placeholder</h3><p>Entries appear here in order, newest or oldest first as you choose.</p></div>
-<div class="tn rv"><small>Year to be added</small><h3>Milestone placeholder</h3><p>Add achievements and club developments with optional photos.</p></div>
-</div></div></section>
+<section id="journey" hidden><div class="wrap">
+<div class="head rv"><span class="tag">Our Journey</span><h2>The WIWA legacy</h2></div>
+<div class="tl"></div></div></section>
 
 <section id="team" class="light"><div class="wrap">
 <div class="head rv"><span class="tag">Our Team</span><h2>The people behind WIWA</h2><p class="sub">Meet the individuals who lead, manage and strengthen our community.</p></div>
@@ -357,26 +354,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 </div></div></section>
 
 <section id="alumni" style="background:var(--navy)"><div class="wrap">
-<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them. Names, photos, companies and roles are labelled placeholders until the real details are added from the dashboard.</p></div>
+<div class="head rv"><span class="tag">Placed Seniors and Alumni</span><h2>Voices that went places</h2><p class="sub">WIWA seniors who are placed and alumni who carry the stage with them.</p></div>
 <div class="chips" id="achips"><button class="chip" aria-pressed="true" data-c="All">All</button><button class="chip" aria-pressed="false" data-c="Placed senior">Placed seniors</button><button class="chip" aria-pressed="false" data-c="Alumni">Alumni</button></div>
 <div class="team" id="alum"></div></div></section>
 
-<section id="events" class="light" style="padding-top:96px"><div class="wrap">
+<section id="events" class="light" hidden style="padding-top:96px"><div class="wrap">
 <div class="head rv"><span class="tag">Events</span><h2>On stage, past and next</h2></div>
 <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="up">Upcoming</button><button class="tab" role="tab" aria-selected="false" data-t="past">Past</button></div>
-<div class="ev" id="evc"><div class="pic" style="background:linear-gradient(135deg,#2a1020,#a63a6b)"></div><div class="b"><h3 id="evt">No upcoming event yet</h3><div class="meta"><span>Date and time: to be added</span><span>Venue: to be added</span></div><p id="evd">When the admin publishes an event, its poster, venue and registration link appear here with its own detail page.</p></div></div>
-<p class="note">Events are stored with categories, so competitions such as a future Youth Parliament can be added later without rebuilding anything.</p>
+<div id="evc"></div>
 </div></section>
 
-<section id="memories"><div class="wrap">
-<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2><p class="sub">Photos and videos with captions and dates. These tiles are labelled placeholders until real media is uploaded.</p></div>
+<section id="memories" hidden><div class="wrap">
+<div class="head rv"><span class="tag">Core Memories</span><h2>Moments worth replaying</h2><p class="sub">Photos from our stages and celebrations.</p></div>
 <div class="chips" id="chips"></div>
 <div class="mas" id="mas"></div></div>
 <dialog id="lb" aria-label="Memory preview"><div class="pic" id="lbp"></div><div class="cap"><h3 id="lbt"></h3><p id="lbd" style="color:var(--mut);margin:6px 0 0"></p></div><button class="btn" id="lbx" aria-label="Close preview">Close</button></dialog>
 </section>
 
-<section id="hall"><div class="wrap">
-<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2><p class="sub" style="margin-inline:auto">Winners are shown by year. Names are announced here once supplied.</p></div>
+<section id="hall" hidden><div class="wrap">
+<div class="head rv" style="text-align:center"><span class="tag">Hall of Fame</span><h2>The best anchors of WIWA</h2><p class="sub" style="margin-inline:auto">Winners are shown by year.</p></div>
 <div class="yt" id="yt"></div><div class="hof" id="hof"></div></div></section>
 
 <section id="join" class="" ><div class="wrap jg">
@@ -386,7 +382,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 <h2 class="openonly">RECRUITMENT IS NOW OPEN!</h2>
 <p class="sub">Have a passion for speaking, hosting or connecting with people? Or are you someone who wants to overcome stage fear and discover your confidence? WIWA is the place to begin.</p>
 <p class="sub closedonly">Recruitment is currently closed, but your journey with WIWA can start here. Register your interest and we’ll notify you when our next recruitment drive opens.</p>
-<div class="openonly sub"><p>Deadline: set by admin<br>Eligibility: set by admin<br>Selection process: set by admin</p></div>
+<div class="openonly sub"></div>
 </div>
 <div>
 <form class="fm" id="jf" novalidate>
@@ -410,9 +406,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 <div class="cg">
 <div><div class="info">
 <div><b>WIWA – We Interact With Audience</b>Shri Ramswaroop Memorial College of Engineering and Management, Lucknow</div>
-<div><b>Official email</b>To be added from the dashboard</div>
-<div><b>Location</b><a href="#contact" id="map" style="color:var(--pur);font-weight:600">Google Maps link: to be added</a></div></div>
-<div class="soc"><a href="#contact">Instagram<small>link to be added</small></a><a href="#contact">LinkedIn<small>link to be added</small></a><a href="#contact">Other<small>if available</small></a></div></div>
+<div hidden><b>Official email</b></div>
+<div hidden><b>Location</b><a href="#contact" id="map" style="color:var(--pur);font-weight:600">Open in Google Maps</a></div></div>
+<div class="soc" hidden><a href="#contact" hidden>Instagram</a><a href="#contact" hidden>LinkedIn</a></div></div>
 <div>
 <form class="fm" id="cf" novalidate>
 <div><label for="cn">Full name</label><input id="cn" autocomplete="name" required><div class="err"></div></div>
@@ -422,7 +418,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)!important;box-s
 <input type="text" id="ch" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
 <div class="full"><button class="btn pri" type="submit">Send Message</button><div class="err" id="cok" role="status" style="color:#15803d;font-weight:700;font-size:.95rem"></div></div>
 </form></div></div>
-<div class="sub2">REACH OUR TEAM</div><div class="reach" id="reach"></div>
+<div class="sub2" id="reachh">REACH OUR TEAM</div><div class="reach" id="reach"></div>
 </div></section>
 </main>
 
@@ -444,30 +440,11 @@ $('#crowd').innerHTML=c;
 const ico={mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',talk:'<path d="M4 5h16v11H9l-5 4z"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',wave:'<path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/>',hand:'<path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/>',users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 15a5 5 0 0 1 6 5"/>',stage:'<path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-6h4v6"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'};
 [['mic','Anchoring and Event Hosting','Run the show from welcome to vote of thanks.'],['talk','Public Speaking','Structure ideas and deliver them with clarity.'],['star','Stage Confidence','Turn nerves into presence, one stage at a time.'],['wave','Voice Modulation and Vocal Training','Control pace, pitch, tone and pronunciation.'],['hand','Microphone Handling','Distance, grip and projection that carry to the last row.'],['users','Audience Engagement','Read the room and bring it with you.'],['stage','Stage Management','Cues, flow and backstage coordination.'],['bolt','Impromptu Speaking','Think on your feet with any topic, any time.'],['spark','Communication and Personality Development','Professional presentation and interpersonal skills.']].forEach(([k,t,d])=>$('#svc').insertAdjacentHTML('beforeend',`<article class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[k]}</svg></div><h3>${t}</h3><p>${d}</p></article>`));
 // people
-const P=[['Anant Joshi','Secretary','B.Tech – 4th Year'],['Aishwarya Soni','Finance Head',''],['Santripti Bajpai','Joint Secretary',''],['Vachaspati Pathak','Cell Management Head',''],['Priyanshu Choudhary','Social Media Head',''],['Dipendra Singh','Veteran Coordinator','']];
-const cols=[['#a63a6b','#d9264f'],['#6e0b24','#d98a4a'],['#b4163a','#a63a6b'],['#1f6f78','#7a2a4f'],['#8a2a55','#c2415f'],['#a3173a','#d98a4a']];
-const ini=n=>n.split(' ').map(x=>x[0]).join('');
-const needP=!$('#people').children.length,needR=!$('#reach').children.length,needA=!$('#alum').children.length;
-P.forEach((p,i)=>{const s=`style="--c1:${cols[i][0]};--c2:${cols[i][1]}"`;
-if(needP)$('#people').insertAdjacentHTML('beforeend',`<article class="pc rv"><div class="av" ${s} role="img" aria-label="${p[0]} (photo placeholder)">${ini(p[0])}</div><h3>${p[0]}</h3><div class="r">${p[1]}</div><div class="y">${p[2]||'&nbsp;'}</div></article>`);
-if(needR)$('#reach').insertAdjacentHTML('beforeend',`<div class="rc"><div class="av" ${s}>${ini(p[0])}</div><div><b>${p[0]}</b><small>${p[1]}</small></div></div>`)});
-// alumni
-[['Placed senior','Name to be added','Company and role to be added','Batch to be added'],['Alumni','Name to be added','Current role to be added','Batch to be added'],['Placed senior','Name to be added','Company and role to be added','Batch to be added'],['Alumni','Name to be added','Current role to be added','Batch to be added'],['Placed senior','Name to be added','Company and role to be added','Batch to be added'],['Alumni','Name to be added','Current role to be added','Batch to be added']].forEach((a,i)=>needA&&$('#alum').insertAdjacentHTML('beforeend',`<article class="pc rv" data-c="${a[0]}"><div class="av" style="--c1:${cols[i][0]};--c2:${cols[i][1]}" role="img" aria-label="Photo placeholder">?</div><h3>${a[1]}</h3><div class="r">${a[2]}</div><div class="y">${a[0]} · ${a[3]}</div></article>`));
 $('#achips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',$('#achips')).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#alum .pc').forEach(m=>m.style.display=b.dataset.c==='All'||(m.dataset.c||'').split('|').includes(b.dataset.c)?'':'none')};
 // memories
-const cats=['All','Anchoring','Celebrations','Workshops','Team','Behind the scenes'],g=['#a63a6b,#d9264f','#3a1030,#a63a6b','#6e0b24,#e9c98f','#1f6f78,#4a1230','#4a1226,#0e0709','#c2693a,#8a2a55'],hs=[220,300,260,340,240,300,280,230];
-$('#chips').innerHTML=cats.map((x,i)=>`<button class="chip" aria-pressed="${!i}" data-c="${x}">${x}</button>`).join('');
-$('#mas').innerHTML=hs.map((x,i)=>{const k=cats[1+i%5];return `<button class="mi" data-c="${k}" data-i="${i}" style="height:${x}px;background:linear-gradient(${140+i*20}deg,${g[i%6]})"><span>Placeholder caption<em>${k} · date to be added</em></span></button>`}).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('.chip',$('#chips')).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.mi').forEach(m=>m.classList.toggle('hide',b.dataset.c!=='All'&&m.dataset.c!==b.dataset.c))};
-const lb=$('#lb');$('#mas').onclick=e=>{const m=e.target.closest('.mi');if(!m)return;$('#lbp').style.background=m.style.background;$('#lbt').textContent='Placeholder caption';$('#lbd').textContent=m.dataset.c+'. Real photos and videos replace this after upload.';lb.showModal()};
+const lb=$('#lb');
 $('#lbx').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
-// events tabs
-$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));const u=t.dataset.t==='up';$('#evt').textContent=u?'No upcoming event yet':'No past events added yet';$('#evd').textContent=u?'When the admin publishes an event, its poster, venue and registration link appear here with its own detail page.':'Past events will show photos, videos, WIWA’s contribution and the anchors involved.'});
-// hall of fame
-let yr=2026;const yt=$('#yt'),hof=$('#hof');
-[2026,2025,2024].forEach(y=>yt.insertAdjacentHTML('beforeend',`<button class="chip" data-y="${y}" aria-pressed="${y===2026}">${y}</button>`));
-function rh(){hof.innerHTML=['Male','Female'].map(g=>`<article class="aw"><div class="ph" role="img" aria-label="Photo placeholder">★</div><h3>To be announced</h3><div class="t">Best ${g} Anchor ${yr}</div><p>Winner name, photograph and achievement will be added by the admin.</p></article>`).join('')}
-yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;yr=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rh()};rh();
 // recruitment state demo
 const jn=$('#join');
 // forms
@@ -485,35 +462,37 @@ if(r.ok){o.textContent='Message sent. We’ll reply by email.';f.reset()}else{o.
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(x=>io.observe(x));
 
-// live events and gallery from the database (placeholders stay when there is no data)
-if(window.WIWA){const W=window.WIWA,E=W.events||[],M=W.memories||[];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(E.length){const evc=$('#evc'),wrap=document.createElement('div');wrap.id='evwrap';wrap.style.cssText='display:grid;gap:18px';evc.replaceWith(wrap);
-const fmt=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'Date to be announced';
+// live content: a section with no data stays hidden
+{const W=window.WIWA||{},E=W.events||[],M=W.memories||[],A=(W.awards||[]).filter(a=>a.name&&a.name!=='To be announced'),T=W.timeline||[],D=W.drive,S=W.settings||{};
+const q=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=(id,on)=>{const s=$('#'+id);if(s)s.hidden=!on;$$('a[href="#'+id+'"]').forEach(a=>{if(!a.closest('section'))a.hidden=!on})};
+sec('team',$('#people').children.length);sec('alumni',$('#alum').children.length);
+{const r=$('#reach');r.hidden=$('#reachh').hidden=!r.children.length}
+sec('journey',T.length);const jc=$('.ctas a[href="#journey"]');if(jc)jc.hidden=!T.length;
+if(T.length)$('.tl').innerHTML=T.map(t=>`<div class="tn"><small>${q(t.year||'')}</small><h3>${q(t.title)}</h3>${t.description?`<p>${q(t.description)}</p>`:''}</div>`).join('');
+sec('events',E.length);
+if(E.length){const wrap=$('#evc'),fmt=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'';
 const draw=up=>{const l=E.filter(e=>e.status===(up?'upcoming':'past'));
-wrap.innerHTML=l.length?l.map(e=>`<div class="ev" style="border-style:solid"><div class="pic" style="${e.poster?`background:url('${esc(e.poster)}') center/cover`:'background:linear-gradient(135deg,#2a1020,#a63a6b)'}"></div><div class="b"><h3>${esc(e.title)}</h3><div class="meta"><span>${esc(fmt(e.starts_at))}</span><span>${esc(e.venue||'Venue to be announced')}</span>${e.category?`<span>${esc(e.category)}</span>`:''}</div>${e.description?`<p>${esc(e.description)}</p>`:''}${e.wiwa_contribution?`<p><b>WIWA's role:</b> ${esc(e.wiwa_contribution)}</p>`:''}${e.registration_url&&up?`<a class="btn pri" href="${esc(e.registration_url)}" target="_blank" rel="noopener noreferrer">Register</a>`:''}</div></div>`).join(''):`<div class="ev"><div class="pic" style="background:linear-gradient(135deg,#2a1020,#a63a6b)"></div><div class="b"><h3>${up?'No upcoming event yet':'No past events added yet'}</h3><p>${up?'New events will appear here as soon as they are announced.':'Past events will appear here.'}</p></div></div>`};
-draw(true);$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));draw(t.dataset.t==='up')})}
+wrap.innerHTML=l.length?l.map(e=>`<div class="ev"><div class="pic" style="${e.poster?`background:url('${q(e.poster)}') center/cover`:'background:linear-gradient(135deg,#2a1020,#a63a6b)'}"></div><div class="b"><h3>${q(e.title)}</h3><div class="meta">${[fmt(e.starts_at),e.venue,e.category].filter(Boolean).map(x=>`<span>${q(x)}</span>`).join('')}</div>${e.description?`<p>${q(e.description)}</p>`:''}${e.wiwa_contribution?`<p><b>WIWA's role:</b> ${q(e.wiwa_contribution)}</p>`:''}${e.registration_url&&up?`<a class="btn pri" href="${q(e.registration_url)}" target="_blank" rel="noopener noreferrer">Register</a>`:''}</div></div>`).join(''):`<p class="note">${up?'No upcoming events right now.':'No past events yet.'}</p>`};
+const first=E.some(e=>e.status==='upcoming')||!E.some(e=>e.status==='past');draw(first);
+$$('.tab').forEach(t=>{t.setAttribute('aria-selected',(t.dataset.t==='up')===first);t.onclick=()=>{$$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));draw(t.dataset.t==='up')}})}
+sec('memories',M.length);
 if(M.length){const cs=['All',...new Set(M.map(m=>m.category).filter(Boolean))],hs=[220,300,260,340,240,300,280,230];
-$('#chips').innerHTML=cs.map((x,i)=>`<button class="chip" aria-pressed="${!i}" data-c="${esc(x)}">${esc(x)}</button>`).join('');
-$('#mas').innerHTML=M.map((m,i)=>`<button class="mi" data-c="${esc(m.category||'')}" data-i="${i}" style="height:${hs[i%8]}px;background:url('${esc(m.url)}') center/cover"><span>${esc(m.caption||'')}<em>${esc([m.category,m.taken_on].filter(Boolean).join(' · '))}</em></span></button>`).join('');
-$('#mas').onclick=e=>{const b=e.target.closest('.mi');if(!b)return;const m=M[+b.dataset.i];$('#lbp').style.background=`url('${m.url}') center/contain no-repeat`;$('#lbp').style.minHeight='60vh';$('#lbt').textContent=m.caption||'';$('#lbd').textContent=[m.category,m.taken_on].filter(Boolean).join(' · ');lb.showModal()}}}
-// Hall of Fame winners and Journey milestones from the database
-if(window.WIWA){const W=window.WIWA,A=W.awards||[],T=W.timeline||[];
-const e2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(T.length)$('.tl').innerHTML=T.map(t=>`<div class="tn" style="border-style:solid"><small>${e2(t.year||'')}</small><h3>${e2(t.title)}</h3>${t.description?`<p>${e2(t.description)}</p>`:''}</div>`).join('');
-if(A.length){const ys=[...new Set(A.map(a=>a.year))].sort((a,b)=>b-a);let y0=ys[0];
-const lab={male_anchor:'Male',female_anchor:'Female'};
+$('#chips').innerHTML=cs.map((x,i)=>`<button class="chip" aria-pressed="${!i}" data-c="${q(x)}">${q(x)}</button>`).join('');
+$('#mas').innerHTML=M.map((m,i)=>`<button class="mi" data-c="${q(m.category||'')}" data-i="${i}" style="height:${hs[i%8]}px;background:url('${q(m.url)}') center/cover"><span>${q(m.caption||'')}<em>${q([m.category,m.taken_on].filter(Boolean).join(' · '))}</em></span></button>`).join('');
+$('#mas').onclick=e=>{const b=e.target.closest('.mi');if(!b)return;const m=M[+b.dataset.i];$('#lbp').style.background=`url('${m.url}') center/contain no-repeat`;$('#lbp').style.minHeight='60vh';$('#lbt').textContent=m.caption||'';$('#lbd').textContent=[m.category,m.taken_on].filter(Boolean).join(' · ');lb.showModal()}}
+sec('hall',A.length);
+if(A.length){const ys=[...new Set(A.map(a=>a.year))].sort((a,b)=>b-a);let y0=ys[0];const lab={male_anchor:'Male',female_anchor:'Female'},yt=$('#yt'),hof=$('#hof');
 yt.innerHTML=ys.map(y=>`<button class="chip" data-y="${y}" aria-pressed="${y===y0}">${y}</button>`).join('');
-const rn=()=>{hof.innerHTML=A.filter(a=>a.year===y0).sort((a,b)=>a.category<b.category?1:-1).map(a=>{const w=a.name&&a.name!=='To be announced';return `<article class="aw"><div class="ph" style="overflow:hidden;position:relative">${a.photo?`<img src="${e2(a.photo)}" alt="${e2(a.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:'★'}</div><h3>${e2(a.name||'To be announced')}</h3><div class="t">Best ${lab[a.category]||''} Anchor ${a.year}</div><p>${w?e2(a.description||''):'Winner name, photograph and achievement will be added soon.'}</p>${w&&a.quote?`<p style="margin-top:10px;font-style:italic">“${e2(a.quote)}”</p>`:''}</article>`}).join('')};
-yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;y0=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rn()};rn()}}
-// recruitment state and contact details from the database
-{const W=window.WIWA||{},D=W.drive,S=W.settings||{},q=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rn=()=>{hof.innerHTML=A.filter(a=>a.year===y0).sort((a,b)=>a.category<b.category?1:-1).map(a=>`<article class="aw"><div class="ph" style="overflow:hidden;position:relative">${a.photo?`<img src="${q(a.photo)}" alt="${q(a.name)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:'★'}</div><h3>${q(a.name)}</h3><div class="t">Best ${lab[a.category]||''} Anchor ${a.year}</div>${a.description?`<p>${q(a.description)}</p>`:''}${a.quote?`<p style="margin-top:10px;font-style:italic">“${q(a.quote)}”</p>`:''}</article>`).join('')};
+yt.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;y0=+b.dataset.y;$$('.chip',yt).forEach(x=>x.setAttribute('aria-pressed',x===b));rn()};rn()}
 if(D){jn.classList.add('open');const dl=D.deadline?new Date(D.deadline).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'long',timeStyle:'short'}):null;
-$('.openonly.sub').innerHTML='<p>'+[dl&&'Deadline: '+q(dl),D.eligibility&&'Eligibility: '+q(D.eligibility),D.selection_process&&'Selection process: '+q(D.selection_process)].filter(Boolean).join('<br>')+'</p>';
+const os=$('.openonly.sub');if(os)os.innerHTML='<p>'+[dl&&'Deadline: '+q(dl),D.eligibility&&'Eligibility: '+q(D.eligibility),D.selection_process&&'Selection process: '+q(D.selection_process)].filter(Boolean).join('<br>')+'</p>';
 $('#jok').querySelector('h3').textContent='Application received.'}
-const inf=$$('.info > div');if(S.contact_email&&inf[1])inf[1].innerHTML='<b>Official email</b><a href="mailto:'+q(S.contact_email)+'" style="color:var(--pur);font-weight:600">'+q(S.contact_email)+'</a>';
-if(S.maps_url){const m=$('#map');m.href=S.maps_url;m.target='_blank';m.rel='noopener noreferrer';m.textContent='Open in Google Maps'}
-const so=$$('.soc a');[[0,S.instagram_url],[1,S.linkedin_url]].forEach(([i,u])=>{if(u&&so[i]){so[i].href=u;so[i].target='_blank';so[i].rel='noopener noreferrer';const sm=so[i].querySelector('small');if(sm)sm.textContent='Follow us'}})}
+const inf=$$('.info > div');if(S.contact_email&&inf[1]){inf[1].hidden=false;inf[1].innerHTML='<b>Official email</b><a href="mailto:'+q(S.contact_email)+'" style="color:var(--pur);font-weight:600">'+q(S.contact_email)+'</a>'}
+if(S.maps_url&&inf[2]){inf[2].hidden=false;const m=$('#map');m.href=S.maps_url;m.target='_blank';m.rel='noopener noreferrer'}
+const so=$$('.soc a');[[0,S.instagram_url],[1,S.linkedin_url]].forEach(([i,u])=>{if(u&&so[i]){so[i].href=u;so[i].target='_blank';so[i].rel='noopener noreferrer';so[i].hidden=false}});
+$('.soc').hidden=!so.some(a=>!a.hidden)}
 // enhancements
 (function(){
 const bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);
